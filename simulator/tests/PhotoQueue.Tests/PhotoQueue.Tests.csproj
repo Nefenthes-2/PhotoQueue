@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/PhotoQueue.Sim/PhotoQueue.Sim.csproj" />
+    <ProjectReference Include="../../src/PhotoQueue.Lab/PhotoQueue.Lab.csproj" />
+    <ProjectReference Include="..\..\src\PhotoQueue.Bounds\PhotoQueue.Bounds.csproj" />
+  </ItemGroup>
+</Project>

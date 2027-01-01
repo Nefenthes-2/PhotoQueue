@@ -1,0 +1,72 @@
+[
+  {
+    "count": 120,
+    "seed": 2051,
+    "unique": 120,
+    "coverage": 115,
+    "forecast": {
+      "meanAbsoluteError": 59.775843885185196,
+      "coverage": 95.83333333333333,
+      "applied": 0,
+      "meanDecisionUs": 56.12916666666668,
+      "meanService": 143.86666666666667,
+      "meanAfterValidation": 1973.4833333333333
+    },
+    "bytes": 6944985,
+    "outputs": 1195224,
+    "errors": 0,
+    "calibrated": 0,
+    "timing": {
+      "count": 120,
+      "mean": 1973.4833333333333,
+      "wait": 1829.6166666666666,
+      "p95": 3523,
+      "largeP99": null,
+      "largeWait": null,
+      "largeCount": 0,
+      "late": 0,
+      "largeLate": 0,
+      "duration": 8788,
+      "maxWait": 3802,
+      "reordered": 48,
+      "protected": 21,
+      "avgQueue": 29.283333333333335
+    },
+    "elapsed": 9364
+  },
+  {
+    "count": 60,
+    "seed": 2832,
+    "unique": 60,
+    "coverage": 52,
+    "forecast": {
+      "meanAbsoluteError": 19.58708484473299,
+      "coverage": 86.66666666666667,
+      "applied": 60,
+      "meanDecisionUs": 14.739999999999997,
+      "meanService": 128.35,
+      "meanAfterValidation": 962.2666666666667
+    },
+    "bytes": 2656029,
+    "outputs": 594716,
+    "errors": 0,
+    "calibrated": 60,
+    "timing": {
+      "count": 60,
+      "mean": 962.2666666666667,
+      "wait": 833.9166666666666,
+      "p95": 1633,
+      "largeP99": null,
+      "largeWait": null,
+      "largeCount": 0,
+      "late": 0,
+      "largeLate": 0,
+      "duration": 3911,
+      "maxWait": 1921,
+      "reordered": 46,
+      "protected": 0,
+      "avgQueue": 13.633333333333333
+    },
+    "elapsed": 4073
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "jobs": 200,
+  "repetitions": 3,
+  "firstSeed": 2027,
+  "workers": [2],
+  "batchSizes": [1, 10],
+  "loads": [0.85],
+  "sigmas": [0, 0.45],
+  "coverage": 0.9,
+  "calibrationCount": 2000,
+  "maxWaitMs": 3000,
+  "writeTrace": true
+}

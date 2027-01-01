@@ -1,0 +1,23 @@
+{
+  "jobs": 200,
+  "repetitions": 3,
+  "firstSeed": 8801,
+  "workers": [2],
+  "batchSizes": [1, 10],
+  "loads": [0.85],
+  "sigmas": [0, 0.45, 0.9],
+  "coverage": 0.9,
+  "calibrationCount": 2000,
+  "maxWaitMs": 3000,
+  "writeTrace": true,
+  "compareMethods": true,
+  "largeShare": 0.2,
+  "matchStreams": 2,
+  "matchFirstSeed": 30001,
+  "quantaMs": [110, 220, 350],
+  "resumeCostsMs": [5, 25],
+  "includeStages": true,
+  "includeMinGain": true,
+  "includeResidual": true,
+  "includeConditional": true
+}

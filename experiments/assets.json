@@ -1,0 +1,32 @@
+[
+  {
+    "asset": "model-data.zip",
+    "path": "experiments/model/PhotoQueue.zip",
+    "sha256": "eac10608ae6bd12f7dfbe64b2ba1c391c985ca833ad40443c6281a5c241f93cf",
+    "bytes": 22726675
+  },
+  {
+    "asset": "studio-data.zip",
+    "path": "experiments/studio/data.zip",
+    "sha256": "102d6b0468f5a49801bc926278cc3126ed31f36f9f79667ae1d45a187f5d2d83",
+    "bytes": 3878040
+  },
+  {
+    "asset": "replay-data.zip",
+    "path": "experiments/replay/data.zip",
+    "sha256": "cc80eba2db97acbea6b62099b4bb41dc53b21b7ecd7f760840bb59c009001f13",
+    "bytes": 7885468
+  },
+  {
+    "asset": "PhotoQueue-fixtures-550.zip",
+    "path": "experiments/studio/PhotoQueue-fixtures-550.zip",
+    "sha256": "4f57a1719fcee3afe2f6d92aae38f096486df1f1321d3dfc4196c93a19783c8d",
+    "bytes": 87083784
+  },
+  {
+    "asset": "studio-history.zip",
+    "path": "experiments/studio/studio-history.zip",
+    "sha256": "3756eefb717339ff4436d91a5372c0c85983b61acc9aaae749b825ca4d03622f",
+    "bytes": 1996810
+  }
+]

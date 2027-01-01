@@ -1,0 +1,10 @@
+﻿PhotoQueue Studio 1.2.0 · Информация о компонентах
+
+В готовой поставке исходные уведомления авторов находятся в app/notices. В архиве исходных текстов их копия находится в licenses/notices. Сохраните все уведомления при копировании. Внешние адреса в оригиналах лицензий и метаданных пакетов принадлежат их авторам. Для работы готовой студии подключение к сети не требуется.
+
+• .NET и ASP.NET Core 10.0.16. Тексты MIT и сторонние уведомления из пакетов среды исполнения приложены. Microsoft.Data.Sqlite и Microsoft.Data.Sqlite.Core 10.0.16 — MIT, © Microsoft Corporation. All rights reserved.
+• NetVips 3.2.0 — MIT, Copyright (c) Kleis Auke Wolthuizen. Сведения о пакете NetVips.Native.win-x64 8.18.8 указывают LGPL-3.0-or-later. Библиотека libvips-42.dll поставляется отдельным неизменённым файлом. Версии и условия отдельных компонентов перечислены в libvips-versions.json и libvips.md. В этой папке прилагаются LGPL 3.0, GPL 3.0 и LGPL 2.1.
+• SQLitePCLRaw.core, SQLitePCLRaw.provider.e_sqlite3, SQLitePCLRaw.bundle_e_sqlite3 и SQLitePCLRaw.lib.e_sqlite3 версии 2.1.14 — Apache-2.0, Copyright 2014-2024 SourceGear, LLC. Нативная библиотека SQLite поставляется отдельно в e_sqlite3.dll.
+• React, React DOM, Scheduler, Lucide React и шрифт Onest сопровождаются исходными текстами уведомлений react.txt, react-dom.txt, scheduler.txt, lucide-react.txt и onest.txt.
+
+Полные версии зависимостей зафиксированы в packages.lock.json соответствующих проектов и src/Web/package-lock.json. Состав и контрольные суммы установленных пакетов NuGet для обработки приведены в nuget.csv. Лицензии компонентов действуют для соответствующих компонентов.

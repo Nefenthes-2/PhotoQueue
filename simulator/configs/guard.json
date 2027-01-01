@@ -1,0 +1,26 @@
+{
+  "mainSeed": 271001,
+  "longSeed": 281001,
+  "gridSeed": 291001,
+  "repetitions": 300,
+  "modes": [
+    "check",
+    "long",
+    "noisy",
+    "four",
+    "bursts",
+    "adjacent"
+  ],
+  "rules": [
+    "SPJF+T",
+    "Boost-1500@4000",
+    "Peak50-2T",
+    "Point",
+    "JobUpper",
+    "NextUpper",
+    "Wide",
+    "Hard"
+  ],
+  "deadlineMs": 6000,
+  "hardBoundMs": 1800
+}

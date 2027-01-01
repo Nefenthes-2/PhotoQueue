@@ -1,0 +1,22 @@
+{
+  "trainSeed": 311001,
+  "trainCount": 100,
+  "longSeed": 321001,
+  "shortSeed": 331001,
+  "checkCount": 300,
+  "jobs": 10000,
+  "shortJobs": 1000,
+  "workers": 2,
+  "batchSize": 10,
+  "batchStepMs": 1,
+  "load": 0.97,
+  "sigma": 0.45,
+  "toleranceMs": 50,
+  "robustSeed": 3122026,
+  "robustResamples": 20000,
+  "reference": "SPJF+T",
+  "target": "JobUpper",
+  "shortControl": "Boost-1500@4000",
+  "fixed": ["FIFO", "SPJF", "SPJF+T", "Interval+T", "Prefix+T", "Boost-1500@4000",
+            "Cutoff50+T", "Peak50-2T", "JobUpper", "NextUpper"]
+}

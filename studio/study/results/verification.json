@@ -1,0 +1,33 @@
+{
+  "complete": true,
+  "sets": 11,
+  "methods": 11,
+  "passes": 2,
+  "blocks": 44,
+  "stableBlocks": 34,
+  "timingThreshold": 1.25,
+  "independentScheduleChecks": 24200,
+  "originalFiles": 550,
+  "distinctOriginalHashes": 550,
+  "originalBytes": 87005460,
+  "largeOriginals": 110,
+  "formats": {
+    "jpg": 414,
+    "png": 35,
+    "webp": 101
+  },
+  "runs": 484,
+  "outputsCompared": 72600,
+  "bootstrapDraws": 20000,
+  "measuredSeconds": 3246.889,
+  "source": "measured",
+  "environment": {
+    "exe": "1300ed8d30116a9f12edd8646399754b89ac1163d0497f5e97292c449611007d",
+    "sheet": "bca0e3884d13d5ccb67a271b069ee4761906c6971c4afd07f9196fcd9cb28ad1",
+    "processor": "13th Gen Intel(R) Core(TM) i7-13700H",
+    "logicalProcessors": 20,
+    "ramGiB": 16,
+    "windows": "10.0.26300",
+    "node": "v20.18.1"
+  }
+}

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f5f7fb">
+<link rel="icon" href="data:,">
+<title>11 методов очереди · PhotoQueue</title>
+<style>
+/*FACES*/
+:root{font:15px/1.48 'Onest','Segoe UI',system-ui,sans-serif;color:#142340;background:#f4f6fb;--blue:#3057e7;--muted:#60708a;--line:#e1e6f0;--soft:#eff3ff;--teal:#007559;--orange:#a4520e;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body,h1,h2,h3,p{margin:0}a{color:var(--blue)}main,header>div{max-width:1250px;margin:auto;padding:0 36px}
+main{padding-bottom:50px}header{background:#fff;border-bottom:1px solid var(--line)}header>div,.row,.wordmark,.actions,.segments{display:flex;align-items:center}
+header>div{min-height:70px;justify-content:space-between;gap:15px}.wordmark{font-size:21px;font-weight:750;letter-spacing:-.7px;gap:9px}.wordmark svg{width:37px}.wordmark small{border-left:1px solid #d5ddef;margin-left:10px;padding-left:17px;font-size:14px;font-weight:525;color:var(--muted);letter-spacing:0}
+.row{justify-content:space-between;gap:14px;flex-wrap:wrap}.actions{gap:10px;flex-wrap:wrap}
+button,select,.button{font:inherit;font-weight:550;font-size:13px;border:1px solid #d3dded;color:inherit;background:white;min-height:38px;border-radius:10px;cursor:pointer;padding:7px 14px;text-decoration:none}
+select{max-width:100%;padding-right:7px}button:hover,select:hover,.button:hover{background:#f9fbff;border-color:#95adef;color:var(--blue)}
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #7d9ff7;outline-offset:3px}
+.primary,.primary:hover{color:white;background:var(--blue);border-color:var(--blue)}.primary:hover{background:#2046d1}
+.title{padding:34px 0 23px}h1{font-size:clamp(29px,3vw,39px);line-height:1.16;font-weight:720;letter-spacing:-1.6px}
+h2{font-size:20px;font-weight:660;letter-spacing:-.62px;line-height:1.3}h3{font-size:16px;letter-spacing:-.3px;font-weight:650}
+p,small{color:var(--muted)}p{margin-top:7px;font-size:14px}small{font-size:12px;line-height:1.5}.title p{font-size:15px}
+.verify{font-size:13px;color:var(--teal);background:#e5f7f0;display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:30px;font-weight:550}
+.verify i{font-style:normal;background:#088362;color:white;font-size:11px;width:17px;height:17px;line-height:17px;text-align:center;border-radius:50%}
+.segments{padding:4px;border-radius:12px;background:#e6ebf6;gap:3px}
+.segments button{border:0;min-height:36px;color:#51617b;background:transparent;padding:7px 17px}
+.segments button[aria-pressed=true]{color:var(--blue);background:white;box-shadow:0 2px 6px #24386317}
+.selection label{color:var(--muted);font-size:13px}.selection select{color:#243655;margin-left:6px;min-height:42px}
+.selection{margin-bottom:14px}.hint{margin:12px 0 18px;font-size:13px}
+.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+section,article,.card{background:white;border:1px solid var(--line);border-radius:18px;padding:23px 24px;min-width:0;box-shadow:0 2px 3px #16275603}
+section{margin-top:18px}article{padding:19px 22px}article:first-child{background:#183675;color:white;border:0}
+article:first-child small{color:#d2e0ff}article small{display:block;font-size:13px}article b{font-size:clamp(23px,2.2vw,29px);letter-spacing:-.8px;display:block;margin:4px 0}
+.good{color:var(--teal)}.bad{color:var(--orange)}.muted{color:var(--muted)}
+.mainGrid{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(0,1fr);gap:18px}
+.metric{font-size:12px;max-width:100%}.caption{font-size:13px;line-height:1.5;margin:8px 0 16px}
+.chart{display:flex;flex-direction:column;gap:3px;margin:0 -8px}
+.bar{display:grid;grid-template-columns:134px minmax(28px,1fr) 68px 75px;align-items:center;text-align:left;padding:6px 8px;gap:11px;border:1px solid transparent;font-size:13px;line-height:1.22;min-height:33px}
+.bar[aria-pressed=true],.bar[aria-pressed=true]:hover{background:var(--soft);border-color:#dbe5ff;color:var(--blue)}
+.bar b{font-weight:600;letter-spacing:-.22px}.bar strong,.bar span:last-child{text-align:right;font-size:13px;white-space:nowrap}.bar strong{font-weight:580}
+.track{height:13px;border-radius:4px;background:#f0f3f9;overflow:hidden}.track i{display:block;height:100%;border-radius:inherit;background:#90aef9}
+.bar[aria-pressed=true] i{background:var(--blue)}.bar.fifo:not([aria-pressed=true]) i{background:#8691a9}
+.legend{font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:15px;margin-top:16px}.legend i{width:10px;height:10px;display:inline-block;border-radius:3px;margin-right:5px}
+.detail h2{color:var(--blue)}.detail>.row span{font-size:12px;color:var(--muted);font-weight:550}
+.detail .diff{font-size:30px;font-weight:680;letter-spacing:-1px;margin-top:15px}
+.detail .name{display:block;font-size:13px;margin:3px 0 10px}
+.detail .rule{font-size:13px;background:#f5f7fc;padding:12px 14px;border-radius:10px;min-height:65px;color:#415476}
+.detail .bounds{font-size:13px;line-height:1.5;color:#465a7c;margin:8px 0 16px}
+.pairs{display:flex;align-items:stretch;gap:4px;position:relative;margin:14px 0 6px;height:93px;background:linear-gradient(to bottom,transparent 49%,#b5bed3 49%,#b5bed3 50%,transparent 50%)}
+.pairs button{border:none;flex:1;background:transparent;position:relative;padding:0;min-width:0;border-radius:5px}
+.pairs button:hover{background:#b3c5fa25}.pairs i{position:absolute;background:#26a98b;left:8%;width:84%;border-radius:3px 3px 0 0}
+.pairs .worse{background:#eca464;border-radius:0 0 3px 3px}.pairs .same{background:#a6aec4}
+.pairNote{font-size:12px;min-height:36px}.detailStats{border-top:1px solid var(--line);padding-top:12px;margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.detailStats b{font-size:19px;font-weight:620;display:block;letter-spacing:-.4px}.detailStats small{display:block}
+.scroll{overflow-x:auto;margin:15px -6px 0;padding:0 1px 5px}
+table{width:100%;border-spacing:0;border-collapse:collapse;font-size:13px;white-space:nowrap;text-align:right}
+th,td{padding:11px 10px;border-bottom:1px solid #e8edf5}
+th{font-size:12px;font-weight:550;color:#536581;background:#f5f7fb}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:#fff}th:first-child{background:#f5f7fb}
+td:first-child{text-align:left;font-weight:580}tr.chosen td{background:var(--soft)}
+td button{border:0;font:inherit;min-height:0;background:transparent;padding:0;text-align:left}
+tbody tr:hover td{background:#f1f5ff}tr:last-child td{border:0}
+.note{margin-top:13px;border-radius:11px;padding:14px 16px;background:#eef3ff;color:#395180;font-size:13px;line-height:1.55}
+.note.warn{background:#fff5e9;color:#875012}
+.stability{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:7px;margin:17px 0 8px}
+.block{display:flex;flex-direction:column;gap:5px;text-align:center}.block small{font-size:11px}
+.block button{background:#e4f6ef;color:#006348;border:1px solid #cbebe0;line-height:1.2;padding:8px 2px;min-height:35px;font-size:13px}
+.block button.unstable{color:#924e15;background:#fff1df;border-color:#ffe3c3}
+.block button[aria-pressed=true]{outline:2px solid #4368ea;outline-offset:0}
+.block button:disabled{opacity:.42;cursor:default}
+.control{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.control label{font-size:13px;color:var(--muted)}.control select{margin-left:5px}
+.gantt{margin-top:17px}.lanes{display:grid;grid-template-columns:135px minmax(0,1fr);align-items:center;gap:9px;margin:14px 0}
+.lanes>b{font-weight:600;font-size:13px}.lane{height:27px;background:#f4f6fb;border-radius:5px;position:relative;margin:4px 0}
+.lane button{position:absolute;min-height:0;top:0;height:100%;padding:0;border:1px solid white;border-radius:4px;background:#6386f9;min-width:2px}
+.lane button.big{background:#ea9a45}.lane button:hover,.lane button.chosen{z-index:5;outline:2px solid #082957;outline-offset:0}
+.axis{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-left:144px}
+.inspect{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.inspect>div{background:#f5f7fc;border-radius:11px;padding:14px 16px;font-size:13px}
+.inspect b{display:block;margin-bottom:4px}.inspect p{font-size:13px;margin-top:4px}
+.fileSelect{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.predictionGrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;margin-top:18px}
+.predictionGrid>div{min-width:0}.predictionGrid p{font-size:13px;line-height:1.55}.predictionGrid h3{margin-top:10px}
+.trialRow{display:grid;grid-template-columns:18px 125px minmax(10px,1fr) 66px;gap:8px;align-items:center;width:100%;text-align:left;border:0;min-height:31px;padding:4px 7px;font-size:12px}
+.trialRow[aria-pressed=true]{background:var(--soft);color:var(--blue)}.trialRow strong{font-weight:550;text-align:right}
+.trialTrack{position:relative;display:block;height:12px;background:#f0f3f9;border-radius:4px}
+.trialTrack i,.trialTrack em{display:block;position:absolute;top:0;bottom:0;left:0;border-radius:4px;background:#7296ed}
+.trialTrack i.outside{background:#e6a14f}.trialTrack em{top:-3px;bottom:-3px;width:2px;background:#102e65;border-radius:1px}
+.explanation{background:#f5f7fc;padding:8px 18px 17px;border-radius:12px}
+.predictionGrid .legend{margin-top:9px;gap:10px}
+.calibrationStats{margin:12px 0 7px}.calibrationStats div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px;padding:7px 0;border-bottom:1px solid #dfe5f0;font-size:13px}.calibrationStats b{font-weight:620}
+.methodology summary{font-weight:620;font-size:17px;cursor:pointer}.methodology p{max-width:100ch;line-height:1.6;margin-top:14px}
+.foot{font-size:12px;margin-top:16px}noscript{padding:32px;display:block}
+.mainGrid>section{margin-top:0}.hint a{white-space:nowrap;margin-left:4px;text-underline-offset:2px}
+@media(min-width:1041px){
+  header>div{min-height:62px}.title{padding:23px 0 17px}.title h1{font-size:34px}
+  .summary article{padding:14px 20px}.summary article b{margin:2px 0;font-size:26px}
+  .mainGrid>section{padding:19px 23px}.caption{margin-bottom:10px}.hint{margin:10px 0 14px}
+  .detail .diff{margin-top:9px}.detail .bounds{margin-bottom:10px}.pairs{margin-top:7px;height:80px}
+}
+[hidden]{display:none!important}
+@media(max-width:1040px){
+  .predictionGrid{grid-template-columns:1fr;gap:14px}
+  .mainGrid{grid-template-columns:1fr}.bar{grid-template-columns:150px minmax(35px,1fr) 72px 70px}
+  .summary{gap:10px}.detail .rule{min-height:0}.detailStats{grid-template-columns:repeat(4,1fr)}
+  article{padding:18px}.stability{grid-template-columns:repeat(6,1fr)}
+}
+@media(max-width:720px){
+  .trialRow{grid-template-columns:14px 101px minmax(10px,1fr) 56px;font-size:11px;gap:4px;padding:5px 2px}
+  .trialRow small{font-size:10px}.explanation{padding:7px 13px 15px}
+  main,header>div{padding-left:15px;padding-right:15px}.wordmark small,.print{display:none}.wordmark{font-size:18px;gap:6px}.wordmark svg{width:30px}
+  .title{padding-top:25px;padding-bottom:18px}.title p{font-size:13px}.verify{font-size:12px}
+  .segments{width:100%}.segments button{font-size:12px;flex:1;padding:8px 4px;white-space:normal}
+  .selection label{display:flex;width:100%;align-items:center;justify-content:space-between;gap:7px}
+  .selection select{width:auto;min-width:0;flex:1}.selection{gap:9px}
+  .summary{grid-template-columns:1fr 1fr}article:first-child{grid-column:span 2}article b{font-size:23px}article small{font-size:12px}
+  article,section{padding:16px 14px;border-radius:14px}
+  .mainGrid{gap:0}.chart{margin:0 -6px}.bar{font-size:12px;grid-template-columns:105px minmax(12px,1fr) 54px 66px;gap:5px;padding:7px 4px}
+  .bar strong,.bar span:last-child{font-size:11px}.track{height:11px}.detailStats,.inspect{grid-template-columns:1fr 1fr}.detailStats{gap:15px}
+  .stability{grid-template-columns:repeat(4,1fr)}.control{gap:10px}.lanes{grid-template-columns:1fr;gap:0}.axis{margin-left:0}
+  .inspect{grid-template-columns:1fr}.actions{gap:5px}.actions button,.actions a{padding:6px 9px;font-size:12px}
+  .row h2{font-size:19px}#chartNote{margin-top:12px}#reportTable{font-size:12px}.mainGrid>section{margin-top:13px}
+}
+@media(max-width:380px){.wordmark{font-size:15px}.wordmark svg{width:26px}.bar{grid-template-columns:94px minmax(10px,1fr) 53px 64px}.bar b{font-size:11px}h1{font-size:27px}}
+@media print{
+  @page{size:A4 landscape;margin:12mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  main,header>div{padding:0;max-width:none}.actions,.fileSelect button,#downloadTrace,#downloadPredictions{display:none}
+  .summary{grid-template-columns:repeat(3,1fr)}.mainGrid{grid-template-columns:1.4fr 1fr}.mainGrid .bar{grid-template-columns:126px minmax(0,1fr) 65px 62px}
+  section,.summary,.mainGrid{break-inside:avoid}.detailStats{grid-template-columns:1fr 1fr}th,td{font-size:10px;padding:8px 4px}
+  .stability{grid-template-columns:repeat(11,1fr)}.scroll{overflow:visible}.title{padding:12px 0}article,section{padding:13px}
+}
+</style>
+</head>
+<body>
+<header><div>
+  <div class="wordmark"><!--MARK--> PhotoQueue <small>Измерения на файлах</small></div>
+  <div class="actions"><a class="button" id="home" href="/#/lab" hidden>В студию</a><button type="button" id="print" class="print">Печать</button><button type="button" class="primary" id="export">Скачать CSV</button></div>
+</div></header>
+<noscript>Включите JavaScript для переключения сценариев. Числа также доступны в файле summary.csv.</noscript>
+<main>
+  <div class="row title">
+    <div><h1>Сравнение 11 методов очереди</h1><p id="subtitle"></p></div>
+    <span class="verify"><i>✓</i><span id="verified"></span></span>
+  </div>
+  <div class="row selection">
+    <div class="segments" role="group" aria-label="Режим допуска"><button data-mode="together">Вся партия сразу</button><button data-mode="paced">По 5 каждые 600 мс</button></div>
+    <label>Замеры <select id="scope" aria-label="Состав замеров"><option value="all">Все прогоны</option><option value="stable">Стабильная скорость</option><option value="busy">Стабильно · более 240 мс</option><option value="free">Стабильно · до 240 мс</option><option value="first">Первый проход</option><option value="reverse">Обратный проход</option></select></label>
+  </div>
+  <div class="summary" id="summary" aria-live="polite"></div>
+  <p id="sampleSize" class="hint"></p>
+  <div class="mainGrid">
+    <section>
+      <div class="row"><h2>Все методы</h2><select class="metric" id="metric" aria-label="Метрика для ранжирования"></select></div>
+      <p class="caption" id="chartNote"></p>
+      <div class="chart" id="chart"></div>
+      <div class="legend"><span><i style="background:#3057e7"></i>Выбранный метод</span><span><i style="background:#8691a9"></i>FIFO</span><span>Выберите строку для разбора</span></div>
+    </section>
+    <section id="detail" class="detail"></section>
+  </div>
+  <section>
+    <div class="row"><h2>Скорость и ожидание</h2><small>Время в секундах · порог ожидания 6 с</small></div>
+    <div class="scroll"><table id="reportTable"></table></div>
+    <p>Время до готовности отсчитывается от допуска снимка в очередь до записи последней версии. Ожидание заканчивается при назначении исполнителя. Порог 6 секунд служит сигналом для планировщика и не гарантирует начало работы за это время.</p>
+    <div class="note" id="quality"></div>
+  </section>
+  <section id="stabilityPanel">
+    <div class="row"><h2>Насколько менялась скорость кодирования</h2><small id="stableCount"></small></div>
+    <p>В каждой ячейке показано отношение самого большого среднего времени обработки файла к самому маленькому среди 11 методов на одинаковом наборе. Первая строка — исходный проход, вторая — обратный.</p>
+    <div class="stability" id="stability"></div>
+    <div class="legend"><span><i style="background:#5fc49f"></i>До 1,25 ×</span><span><i style="background:#efac71"></i>Выше 1,25 ×</span><span>Нажмите на ячейку, чтобы увидеть расписание</span></div>
+  </section>
+  <section id="schedule">
+    <div class="row"><h2>Сравнение двух методов</h2><div class="control"><label>Метод<select id="algorithm" aria-label="Метод расписания"></select></label><label>Сравнить с<select id="reference" aria-label="Второй метод расписания"></select></label></div></div>
+    <div id="pairInfo" class="note"></div>
+    <div class="row fileSelect"><h3>Расписание на одном наборе</h3><div class="control"><select id="seed" aria-label="Номер набора"></select><select id="pass" aria-label="Проход"></select></div></div>
+    <p id="scheduleNote"></p>
+    <div class="gantt" id="gantt"></div>
+    <div class="legend"><span><i style="background:#6386f9"></i>До 4 Мп</span><span><i style="background:#ea9a45"></i>От 4 Мп</span><span>Две дорожки на метод соответствуют двум исполнителям</span></div>
+    <div class="row fileSelect">
+      <div class="control"><label>Снимок<select id="photo"></select></label><small id="photoInfo"></small></div>
+      <button id="downloadTrace">Скачать журнал · CSV</button>
+    </div>
+    <div class="inspect" id="inspect"></div>
+  </section>
+  <section id="forecastPanel">
+    <div class="row"><h2>Прогноз и факт на одном снимке</h2>
+      <div class="control"><label>Снимок<select id="forecastFile"></select></label><button id="otherPass" hidden>Другой проход</button><button id="downloadPredictions">Скачать замеры · CSV</button></div>
+    </div>
+    <p id="fileStats" aria-live="polite"></p>
+    <div class="predictionGrid">
+      <div>
+        <div class="legend"><span><i style="background:#102e65;width:2px"></i>Прогноз</span><span><i style="background:#7296ed"></i>Факт в интервале</span><span><i style="background:#e6a14f"></i>За пределами интервала</span></div>
+        <div id="trials"></div>
+        <p>Строки идут в порядке запуска. Нажмите на метод, чтобы выбрать его на диаграмме расписания выше.</p>
+        <div class="note" id="agreement"></div>
+      </div>
+      <div class="explanation">
+        <h3>Откуда берётся разброс</h3>
+        <p>В этой серии все методы получают один и тот же начальный прогноз. Факт включает декодирование, создание версий, запись, проверку хешей и обмен с процессом. На него влияет текущая загрузка компьютера. Очередь, передача по сети и прогрев здесь исключены.</p>
+        <p id="forecastRatio"></p>
+        <p id="passComparison"></p>
+        <h3>Отдельная проверка калибровки</h3>
+        <p>В профиле «Карточка товара» перед каждой партией обработали 48 других примеров. Ниже средняя абсолютная ошибка до и после поправки на одних и тех же контрольных замерах.</p>
+        <div class="calibrationStats" id="calibrationStats"></div>
+        <small id="calibrationCaption">Две партии по 46 тестовых файлов. Эти замеры не входят в сравнение 11 методов. Результат зависит от профиля и текущей скорости компьютера.</small>
+      </div>
+    </div>
+  </section>
+  <section class="methodology">
+    <details><summary>Как проводили измерения и что можно заключить</summary>
+    <div id="method"></div>
+    </details>
+  </section>
+  <p class="foot" id="foot"></p>
+</main>
+<script type="application/json" id="data"><!--DATA--></script>
+<!--SCRIPT-->
+</body></html>

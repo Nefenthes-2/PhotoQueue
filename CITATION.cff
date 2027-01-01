@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use the software or proofs in your work, please cite this research artifact."
+type: software
+title: "PhotoQueue: Range scheduling for parallel product image processing"
+version: "1.0.0"
+date-released: "2027-01-01"
+authors:
+  - family-names: "Кривошапко"
+    given-names: "Михаил"
+    website: "https://github.com/Nefenthes-2"
+repository-code: "https://github.com/Nefenthes-2/PhotoQueue"
+url: "https://github.com/Nefenthes-2/PhotoQueue/releases/tag/v1.0.0"
+license: MIT
+keywords:
+  - scheduling
+  - image processing
+  - queueing
+  - Lean 4
+  - reproducible research
+abstract: >-
+  PhotoQueue studies a smooth interval correction to a Boost scheduling rank.
+  The artifact includes machine-checked proof modules, a discrete-event
+  simulator, a two-worker image service and paired comparison data.

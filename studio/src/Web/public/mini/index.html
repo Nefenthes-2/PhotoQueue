@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Сравнение на фотографиях · PhotoQueue</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="mini.css?v=9589cf592e6e">
+  <script type="module" src="mini.js?v=4cf266f4da49"></script>
+</head>
+<body>
+<header><div class="shell row">
+  <a class="brand" href="/"><img src="/mark.svg" width="35" height="35" alt="">PhotoQueue</a>
+  <nav aria-label="Разделы студии"><a href="/#/studio">Студия</a><a href="/#/lab">Эксперименты</a><a id="short" href="/defense/short.html" hidden>Короткий показ</a><a id="defense" href="/defense/index.html" hidden>Результаты ВКР</a></nav>
+</div></header>
+<main class="shell">
+  <div class="eyebrow">Фотосервис · Набор № 361001</div>
+  <h1>Как порядок влияет на готовность фото</h1>
+  <p class="lead">Сравните Range с другими очередями на одних оригиналах. Измеряем время от допуска снимка до записи и проверки трёх версий.</p>
+  <noscript>Для сравнения включите JavaScript в браузере.</noscript>
+  <form id="form" class="card">
+    <fieldset id="choices" disabled>
+      <legend class="sr">Параметры нового сравнения</legend>
+      <div class="grid">
+        <div>
+          <h2>Первые снимки набора</h2>
+          <div class="segments" role="group" aria-label="Число снимков">
+            <label><input type="radio" name="n" value="10" checked><span>10</span></label>
+            <label><input type="radio" name="n" value="20"><span>20</span></label>
+            <label><input type="radio" name="n" value="50"><span>50</span></label>
+          </div>
+          <div id="preview" aria-hidden="true"></div>
+          <small id="selection">Загрузка описания набора…</small>
+        </div>
+        <div>
+          <h2>С чем сравнить Range</h2>
+          <div class="checks" role="group" aria-label="Методы сравнения">
+            <label><input type="checkbox" name="vs" value="FIFO" checked>FIFO</label>
+            <label><input type="checkbox" name="vs" value="Boost-5000@6000" checked>Boost 5000</label>
+            <label><input type="checkbox" name="vs" value="Boost-2400@6000" checked>Boost 2400</label>
+          </div>
+          <h2>Допуск к обработке</h2>
+          <div class="segments" role="group" aria-label="Допуск снимков">
+            <label><input type="radio" name="step" value="0" checked><span>Все сразу</span></label>
+            <label><input type="radio" name="step" value="600"><span>По 5 каждые 600 мс</span></label>
+          </div>
+          <label class="reverse"><input type="checkbox" name="reverse">Запустить методы в обратном порядке</label>
+          <small id="sequence"></small>
+        </div>
+      </div>
+      <div class="row start">
+        <div><strong id="work"></strong><small>Профиль «Каталог магазина» · 2 процесса · по 1 потоку кодека · фиксированный прогноз</small></div>
+        <button id="submit" class="primary" type="submit">Обработать и сравнить</button>
+      </div>
+    </fieldset>
+    <div id="progress" hidden>
+      <div class="row"><strong id="phase" role="status"></strong><button id="stop" type="button">Остановить</button></div>
+      <progress id="bar" value="0" max="1"></progress>
+    </div>
+    <p id="error" role="alert" hidden></p>
+    <div id="links"></div>
+  </form>
+  <div id="help" class="hint">
+    <strong>Что произойдёт при запуске</strong>
+    <p>Сначала сервис создаст новую партию и проверит исходники, прогнозы и версии. После прогрева каждый метод заново обработает те же файлы. Подготовка и прогрев в сравнение не входят.</p>
+    <p>Затем можно повторить расчёт по полученным журналам без кодирования. При общем допуске Range и оба Boost могут выбрать один порядок. Разница времени в таком случае сама по себе не доказывает преимущество правила очереди.</p>
+  </div>
+  <article id="result" hidden>
+    <section class="card" id="actual">
+      <div class="row"><div><div class="eyebrow" id="origin"></div><h2>Фактическая обработка</h2></div>
+        <a class="button" id="comparison">Итоги CSV</a></div>
+      <p class="description" id="actualInfo"></p>
+      <div class="scroll" id="measuredTable"></div>
+      <p class="note">Знак «−» означает, что у Range среднее время до готовности меньше, знак «+» — больше. Длительность всей партии — время завершения последнего снимка. Один проход зависит от нагрузки и очередности методов.</p>
+      <div id="traceLinks"></div>
+    </section>
+    <section class="card" id="model">
+      <div class="eyebrow">Расчёт по журналам · Без нового кодирования</div>
+      <div class="row"><h2>Что изменил порядок запуска снимков</h2><button id="export" type="button">Повторы CSV</button></div>
+      <p class="description" id="modelInfo"></p>
+      <div class="row modelControls">
+        <label>Допуск в расчёте
+          <select id="modelStep"><option value="0">Все сразу</option><option value="600">По 5 каждые 600 мс</option></select>
+        </label>
+        <span class="tag" id="modeHint"></span>
+      </div>
+      <div class="scroll" id="modelTable"></div>
+      <p class="note" id="orderNote"></p>
+      <div class="inspect">
+        <h3>Разобрать один повтор</h3>
+        <div class="row controls">
+          <label>Длительности из запуска<select id="source"></select></label>
+          <label>Соперник Range<select id="against"></select></label>
+        </div>
+        <div id="diagram"></div>
+        <p id="difference"></p>
+        <small>Числа обозначают исходные номера снимков по порядку назначения. Первое расхождение отмечено рамкой.</small>
+      </div>
+    </section>
+  </article>
+  <details class="card">
+    <summary>Как проверить сравнение</summary>
+    <p>Выборка всегда начинается с файла № 1. Для 10 и 20 снимков страница передаёт точные копии оригиналов. Для 50 используется встроенная демонстрация студии. Файлы получают общий допуск в подготовительной партии. При сравнении действует выбранный режим.</p>
+    <p>Каждый физический проход выполняет PhotoQueue Studio. Данные для расчётного повтора берутся из его журналов. В каждом повторе снимок занимает одно и то же время при любом методе. Длительность применяется после назначения. Такой расчёт изолирует влияние выбора очереди при заданных длительностях и не предсказывает изменение скорости кодека.</p>
+    <p>При допуске всех сразу одинаковая относительная ширина интервалов сохраняет порядок по прогнозу у Range и обоих Boost. При допуске группами уже могут конкурировать снимки с разным временем поступления. После 6 с ожидания эти три правила защищают старейший снимок.</p>
+    <p>В «Экспериментах» сохраняются фактические запуски. Ссылка на эту страницу с номером опыта открывает сохранённый результат. Новый запуск требует нажатия кнопки.</p>
+  </details>
+</main>
+</body>
+</html>

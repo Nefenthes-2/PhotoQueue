@@ -1,0 +1,14 @@
+{
+  "jobs": 10000,
+  "seeds": [361001,371001,381001,391001,401001,411001,421001],
+  "modes": ["main","four","bursts","adjacent","noisy","exact","moderate"],
+  "counts": [1000,100,100,100,100,100,100],
+  "cutoffMs": 250,
+  "shiftMs": 8000,
+  "scaleMs": 2400,
+  "deadlineMs": 6000,
+  "toleranceMs": 50,
+  "control": "Boost-5000@6000",
+  "target": "Range",
+  "names": ["FIFO","SPJF+T","Interval+T","SPJF@6000","Boost-5000@6000","Boost-2400@6000","Step","Range"]
+}

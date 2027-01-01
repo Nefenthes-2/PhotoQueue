@@ -1,0 +1,16 @@
+{
+  "jobs": 1000,
+  "repetitions": 300,
+  "firstSeed": 211001,
+  "workers": 2,
+  "batchSize": 10,
+  "load": 0.97,
+  "sigma": 0.45,
+  "coverage": 0.9,
+  "calibrationCount": 2000,
+  "maxWaitMs": 3000,
+  "largeShare": 0.2,
+  "windowMs": 50,
+  "gapsMs": [0, 1, 5, 20, 50, 51, 100],
+  "randomOffsets": ["jitter", "bursts", "adjacent"]
+}

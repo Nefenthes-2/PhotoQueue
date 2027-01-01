@@ -1,0 +1,3 @@
+﻿method,iteration,seed,workers,count,mean_ms,mean_wait_ms,p95_wait_ms,p99_large_wait_ms,large_mean_wait_ms,large,late,large_late,duration_ms,max_wait_ms,reordered,protected,avg_queue,source
+"FIFO",1,,2,24,2475.6666666666665,2076.6666666666665,4081,4317,2305.4,5,0,0,5138,4317,0,0,12.5,"measured"
+"Range",1,,2,24,1875.5,1497.25,3563,3973,3195.6,5,0,0,4752,3973,19,0,12.5,"measured"

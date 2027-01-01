@@ -1,0 +1,37 @@
+{
+  "recipe": {
+    "name": "Каталог магазина",
+    "versions": [
+      {
+        "width": 300,
+        "height": 300,
+        "format": "webp",
+        "quality": 85
+      },
+      {
+        "width": 1200,
+        "height": 1200,
+        "format": "webp",
+        "quality": 85
+      },
+      {
+        "width": 2400,
+        "height": 2400,
+        "format": "jpg",
+        "quality": 85
+      }
+    ],
+    "fit": "inside",
+    "background": "#ffffff",
+    "transparent": false,
+    "watermark": "",
+    "prefix": ""
+  },
+  "policy": "Range",
+  "workers": 2,
+  "threads": 1,
+  "collect": true,
+  "parallel": 3,
+  "smallFirst": true,
+  "learn": false
+}

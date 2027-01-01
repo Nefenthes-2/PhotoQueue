@@ -1,0 +1,182 @@
+{
+  "seed": 361001,
+  "profile": {
+    "recipe": {
+      "name": "Каталог магазина",
+      "versions": [
+        {
+          "width": 300,
+          "height": 300,
+          "format": "webp",
+          "quality": 85
+        },
+        {
+          "width": 1200,
+          "height": 1200,
+          "format": "webp",
+          "quality": 85
+        },
+        {
+          "width": 2400,
+          "height": 2400,
+          "format": "jpg",
+          "quality": 85
+        }
+      ],
+      "fit": "inside",
+      "background": "#ffffff",
+      "transparent": false,
+      "watermark": "",
+      "prefix": ""
+    },
+    "policy": "Range",
+    "workers": 2,
+    "threads": 1,
+    "collect": true,
+    "parallel": 3,
+    "smallFirst": true,
+    "learn": false
+  },
+  "assets": [
+    {
+      "file": "0001.jpg",
+      "name": "Лампа_0001.jpg",
+      "bytes": 33016,
+      "sha256": "1df122f5adaf0ad0bee0b751fdd75569cf9ec68ccd61ff022b4574f886a42969"
+    },
+    {
+      "file": "0002.jpg",
+      "name": "Кроссовок_0002.jpg",
+      "bytes": 75559,
+      "sha256": "46adc9f2ee254b449c6ac0df5a13438724333442101b9f0f6388c18a058ac4dd"
+    },
+    {
+      "file": "0003.jpg",
+      "name": "Наушники_0003.jpg",
+      "bytes": 33874,
+      "sha256": "9e168c78cefed19308338d7b6768cc4563572a77e2d432bc8d5511d74c29ff49"
+    },
+    {
+      "file": "0004.webp",
+      "name": "Парфюм_0004.webp",
+      "bytes": 22604,
+      "sha256": "ca28418e765b7391b542341b31d40adccbf5d3b9e8d007b2c13adc618fa2571b"
+    },
+    {
+      "file": "0005.jpg",
+      "name": "Камера_0005.jpg",
+      "bytes": 365371,
+      "sha256": "f0715521a7958ea4ea0cc0bd5d1bba37af355fdaa3ca769a9b0a604e4efa99ed"
+    },
+    {
+      "file": "0006.jpg",
+      "name": "Сумка_0006.jpg",
+      "bytes": 182192,
+      "sha256": "9b53ff3a2387f96acf4dcb987997e4549b89994fbea74c2847c8329ba4f20cdc"
+    },
+    {
+      "file": "0007.jpg",
+      "name": "Лампа_0007.jpg",
+      "bytes": 50021,
+      "sha256": "48c59226e761f332a052d59c671cfa415913a97b24a7bc011b3b8e808329527b"
+    },
+    {
+      "file": "0008.jpg",
+      "name": "Кроссовок_0008.jpg",
+      "bytes": 58561,
+      "sha256": "da9855fcb5e4d53b5fe3748d0bf954bad5016bcb0e69ad6010fd65693360dd45"
+    },
+    {
+      "file": "0009.png",
+      "name": "Наушники_0009.png",
+      "bytes": 1180225,
+      "sha256": "dc6b021aef18c26fef047663159ddba6f5c2597f50fcfd14cbb9dfe98b4de71e"
+    },
+    {
+      "file": "0010.jpg",
+      "name": "Парфюм_0010.jpg",
+      "bytes": 162912,
+      "sha256": "f96a1cc355dac389a409fbc685445396408d97546583215e3e9cd43abc4d0773"
+    },
+    {
+      "file": "0011.jpg",
+      "name": "Камера_0011.jpg",
+      "bytes": 106991,
+      "sha256": "bb785d2a3716814d1b3cc759a28eaee870cdf23bd66a49eaeafa909074d51007"
+    },
+    {
+      "file": "0012.jpg",
+      "name": "Сумка_0012.jpg",
+      "bytes": 106619,
+      "sha256": "fa41f38592956024794dbb921e3349285d3dda35cda22ee60db184be4e5f6b33"
+    },
+    {
+      "file": "0013.jpg",
+      "name": "Лампа_0013.jpg",
+      "bytes": 35108,
+      "sha256": "48aae1c75ffdfa92059aa4b861521320c8351c88a4b9f22d167f1db1d93f1218"
+    },
+    {
+      "file": "0014.webp",
+      "name": "Кроссовок_0014.webp",
+      "bytes": 69354,
+      "sha256": "39f69d1c962895c57911a2dd6dc974b140dd913881341f8d4d8d3f56d421f7c9"
+    },
+    {
+      "file": "0015.jpg",
+      "name": "Наушники_0015.jpg",
+      "bytes": 241199,
+      "sha256": "39039b885b330f1664e245f457988a85ad1ad919acb0cffd2d1acc6abcde2097"
+    },
+    {
+      "file": "0016.jpg",
+      "name": "Парфюм_0016.jpg",
+      "bytes": 41704,
+      "sha256": "a8921e204f19a6f2a6079fd761714fa79c9fb78c7033cb0878549ba9341c22c6"
+    },
+    {
+      "file": "0017.jpg",
+      "name": "Камера_0017.jpg",
+      "bytes": 69237,
+      "sha256": "542c670ddcacb62ba6057f5aef0fab83699f7db31dc12fda7867571972e586de"
+    },
+    {
+      "file": "0018.jpg",
+      "name": "Сумка_0018.jpg",
+      "bytes": 79301,
+      "sha256": "44b0d5e280cd8836089ec6b02669b42968c81c2c7bbf601542a21792fefad378"
+    },
+    {
+      "file": "0019.webp",
+      "name": "Лампа_0019.webp",
+      "bytes": 17326,
+      "sha256": "39c3771bbd15b374090df1f8e40396fbae7e9356ee51bc6ff72aba540a29acf0"
+    },
+    {
+      "file": "0020.jpg",
+      "name": "Кроссовок_0020.jpg",
+      "bytes": 266447,
+      "sha256": "365cbed94d9157cac6509834a5f933eea0bcbe5c52033098dc96c40ebe9a0737"
+    }
+  ],
+  "checks": {
+    "10": {
+      "bytes": 2164335,
+      "large": 2,
+      "sources": "c82d5bdebcb3dcdadd853ebe1409baf8c6600828dc239270f5188de324ede256",
+      "contract": "b7b11c11b50c274509b16b704b34001762016307812a5edf0a57392d63da0b72"
+    },
+    "20": {
+      "bytes": 3197621,
+      "large": 4,
+      "sources": "b2d3a41e679904f588b92c3b811e25f6777870800050b9bea19a333a20e57be2",
+      "contract": "9d93bac7a08ad9e091df5c2bf9afa3bd915a64ec3d14ff8f8269f0fec97bb083"
+    },
+    "50": {
+      "bytes": 8167654,
+      "large": 10,
+      "sources": "40c33248f16d25767e5d544a7d5d07173b62333a00a03970590d6ef43646c409",
+      "contract": "b4bae31653c4a45810b5807d9fbd3d32d83b3e2a559bae3b34e32ad550a8c5c5"
+    }
+  }
+}

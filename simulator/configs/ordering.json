@@ -1,0 +1,29 @@
+{
+  "jobs": 1000,
+  "repetitions": 30,
+  "firstSeed": 191001,
+  "workers": [
+    2,
+    4
+  ],
+  "batchSizes": [
+    10
+  ],
+  "loads": [
+    0.6,
+    0.85,
+    0.97
+  ],
+  "sigmas": [
+    0.15,
+    0.45,
+    0.9
+  ],
+  "coverage": 0.9,
+  "calibrationCount": 2000,
+  "maxWaitMs": 3000,
+  "writeTrace": false,
+  "largeShare": 0.2,
+  "includeCohorts": true,
+  "includeTieBreaks": true
+}

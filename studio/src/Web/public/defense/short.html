@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Range и Boost · PhotoQueue</title>
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="control.css"><link rel="stylesheet" href="short.css">
+<script src="lengths.js" defer></script><script src="short.js" defer></script>
+</head><body>
+<header><div class="wrap bar">
+<a class="brand" href="/"><img src="/mark.svg" width="32" height="32" alt="">PhotoQueue</a>
+<span class="divider"></span><span class="product">Сравнение с Boost</span>
+<nav><a href="index.html">Основной опыт</a><a href="/" id="studio">В фотостудию ↗</a></nav>
+</div></header>
+<main class="wrap">
+<div class="line switch">
+<div class="toggle" role="group" aria-label="Что показать"><button data-page="example">14 заданий</button><button data-page="length">Длина потока</button><button data-page="files">10–50 файлов</button></div>
+<label class="competitor">Сравнить Range с <select id="competitor" disabled>
+<option value="Boost-5000@6000">Boost 5000</option><option value="Boost-2400@6000">Boost 2400</option><option value="Step">Step</option><option>FIFO</option>
+</select></label>
+</div>
+<p role="alert" id="notice">Загружаем результаты проверок…</p>
+<section id="example" hidden>
+<div class="over">Модель · Пример из 14 заданий специально построен для разбора правила</div>
+<h1 id="demoTitle"></h1>
+<p id="demoIntro" class="lead"></p>
+<div class="panel stages">
+<div class="line">
+<div class="toggle stageswitch" role="group" aria-label="Момент выбора"><button data-scene="0">1 100 мс</button><button data-scene="1">3 100 мс</button><button data-scene="2">5 100 мс</button></div>
+<div class="swatches"><span>Ранний</span><span>Поздний</span><span>№ 14</span></div>
+</div>
+<div id="schedule"></div>
+<p class="answer" id="localReason" aria-live="polite"></p>
+</div>
+<div class="line tiny" id="score"></div>
+<details class="panel extra"><summary>Все 14 заданий и исходные условия</summary>
+<p>Два процесса. События с одинаковой отметкой времени учитываются до выбора. Для каждого задания длительность совпала с прогнозом. Интервал задан заранее от половины прогноза до удвоенного прогноза. У всех соперников в примере защита по возрасту не успевает включиться.</p>
+<p>У Range поправка зависит от доли интервала до 250 мс на логарифмической шкале. У Boost 2400 тот же базовый ранг без поправки. У Boost 5000 другой масштаб, а у Step одна ступенька на 250 мс.</p>
+<div id="jobs" class="scroll"></div><a id="exampleDownload" download="example14.json">Все назначения C# в JSON</a></details>
+</section>
+<section id="length" hidden>
+<div class="line titleAction"><div><div class="over">Модель · 1 000 парных потоков · 2 процесса · нагрузка 97 %</div>
+<h1>Когда появляется преимущество</h1></div><button id="runNow" class="primary">Пересчитать в C#</button></div>
+<div class="line check"><span role="status" id="state"></span><a id="save" download>Скачать CSV</a></div>
+<div class="panel samplePanel">
+<div class="line"><h2>Заданий на поток</h2><span class="note">Группы по 10, шаг внутри группы 1 мс, σ = 0,45</span></div>
+<div id="sizes" class="toggle" role="group" aria-label="Число заданий на поток"></div>
+<div id="sampleStats"></div>
+<div id="chart"></div>
+<div id="chartLegend"></div>
+</div>
+<p class="note" id="conclusion"></p>
+<details class="panel extra"><summary>Сравнение всех восьми правил и условия расчёта</summary>
+<div id="eight" class="scroll"></div>
+<p>Для каждой длины используются первые задания тех же потоков с начальными значениями от 361001 до 362000. Поступления останавливаются на выбранной длине. Расписание пересчитывается до готовности последнего задания. Во всех потоках первые два снимка приходят в 0 и 1 мс. Разным правилам доступны одни и те же прогнозы.</p>
+<p>Это дополнительный разбор основной выборки. Длины вложены друг в друга. Показанные здесь интервалы для двух вариантов Boost и Step рассчитаны парным бутстрэпом по 1 000 потокам, 10 000 выборок. Они не образуют одновременную доверительную полосу. Время работы студии показывается отдельно. Модель сравнивает порядок при заданных длительностях без дополнительных расходов на выбор.</p>
+</details>
+</section>
+<section id="files" hidden>
+<div class="over">Тестовые изображения · Два процесса · Три версии снимка</div>
+<h1>Что видно на короткой партии</h1>
+<div class="line fileSetup">
+<div class="toggle" role="group" aria-label="Размер партии"><button data-count="10">10 фото</button><button data-count="20">20 фото</button><button data-count="50">50 фото</button></div>
+<label>Допуск в очередь<select id="release"><option value="paced">По 5 каждые 600 мс</option><option value="together">Все сразу</option></select></label>
+<label>Наборы<select id="scope"><option value="all">Все 11 наборов</option><option value="one">Пример 361001</option></select></label>
+</div>
+<div id="fileCards"></div>
+<details class="panel extra"><summary>Как получены данные</summary>
+<p>На каждом размере взяты первые оригиналы в штатном порядке. Короткие серии по 10 и 20 снимков содержат 352 прогона, по 50 снимков проведено ещё 484 прогона. Одни и те же файлы кодировались разными правилами в прямом и обратном порядке. Размеры и контрольные суммы всех версий проверены. Отсчёт ведётся от запланированного допуска файла до готовности трёх версий. Исходники заранее находятся на сервере. Передача и прогрев исключены.</p>
+<p>Для расчётного повтора взяты длительности из журналов на 50 файлах. По каждому набору и способу допуска получены 22 вектора длительностей, по одному от каждого из 11 методов в двух проходах. Каждый вектор использован всеми сравниваемыми правилами. Это позволяет отдельно рассмотреть влияние порядка на тех же временах. Повторы с общими длительностями зависимы.</p>
+</details>
+</section>
+<noscript>Для показа сравнения включите JavaScript в браузере.</noscript>
+</main><footer class="wrap">Михаил Кривошапко · PhotoQueue · 2027</footer>
+</body></html>

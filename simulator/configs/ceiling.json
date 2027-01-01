@@ -1,0 +1,28 @@
+{
+  "mainSeed": 251001,
+  "extraSeed": 261001,
+  "repetitions": 300,
+  "thresholdMs": 3000,
+  "capMs": 6000,
+  "windowMs": 50,
+  "block": 10,
+  "memory": 1000,
+  "boostScaleMs": 1500,
+  "boostThresholdMs": 4000,
+  "largeShare": 0.2,
+  "coverage": 0.9,
+  "calibrationCount": 2000,
+  "toleranceMs": 50,
+  "scenarios": [
+    "check",
+    "long",
+    "switch",
+    "bursts",
+    "adjacent",
+    "four",
+    "moderate",
+    "gap51",
+    "noisy",
+    "single"
+  ]
+}

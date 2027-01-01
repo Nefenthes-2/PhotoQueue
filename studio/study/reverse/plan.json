@@ -1,0 +1,502 @@
+{
+  "count": 50,
+  "settings": {
+    "recipe": {
+      "name": "Каталог магазина",
+      "versions": [
+        {
+          "width": 300,
+          "height": 300,
+          "format": "webp",
+          "quality": 85
+        },
+        {
+          "width": 1200,
+          "height": 1200,
+          "format": "webp",
+          "quality": 85
+        },
+        {
+          "width": 2400,
+          "height": 2400,
+          "format": "jpg",
+          "quality": 85
+        }
+      ],
+      "fit": "inside",
+      "background": "#ffffff",
+      "transparent": false,
+      "watermark": "",
+      "prefix": ""
+    },
+    "policy": "Range",
+    "workers": 2,
+    "threads": 1,
+    "collect": true,
+    "parallel": 3,
+    "smallFirst": true,
+    "learn": false
+  },
+  "plan": [
+    {
+      "seed": 361011,
+      "runs": [
+        {
+          "mode": "paced",
+          "releaseEveryMs": 600,
+          "releaseGroup": 5,
+          "policies": [
+            "Interval+T",
+            "Cutoff50+T",
+            "Boost-2400@6000",
+            "SPJF",
+            "SPJF+T",
+            "Step",
+            "Range",
+            "Range+Cutoff50",
+            "FIFO",
+            "Boost-5000@6000",
+            "SPJF@6000"
+          ]
+        },
+        {
+          "mode": "together",
+          "releaseEveryMs": 0,
+          "releaseGroup": 5,
+          "policies": [
+            "SPJF@6000",
+            "Boost-5000@6000",
+            "FIFO",
+            "Range+Cutoff50",
+            "Range",
+            "Step",
+            "SPJF+T",
+            "SPJF",
+            "Boost-2400@6000",
+            "Cutoff50+T",
+            "Interval+T"
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 361010,
+      "runs": [
+        {
+          "mode": "together",
+          "releaseEveryMs": 0,
+          "releaseGroup": 5,
+          "policies": [
+            "Boost-2400@6000",
+            "SPJF+T",
+            "Interval+T",
+            "Range",
+            "Cutoff50+T",
+            "FIFO",
+            "SPJF",
+            "SPJF@6000",
+            "Step",
+            "Boost-5000@6000",
+            "Range+Cutoff50"
+          ]
+        },
+        {
+          "mode": "paced",
+          "releaseEveryMs": 600,
+          "releaseGroup": 5,
+          "policies": [
+            "Range+Cutoff50",
+            "Boost-5000@6000",
+            "Step",
+            "SPJF@6000",
+            "SPJF",
+            "FIFO",
+            "Cutoff50+T",
+            "Range",
+            "Interval+T",
+            "SPJF+T",
+            "Boost-2400@6000"
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 361009,
+      "runs": [
+        {
+          "mode": "paced",
+          "releaseEveryMs": 600,
+          "releaseGroup": 5,
+          "policies": [
+            "Range",
+            "SPJF+T",
+            "FIFO",
+            "Boost-2400@6000",
+            "SPJF@6000",
+            "Interval+T",
+            "Boost-5000@6000",
+            "Cutoff50+T",
+            "Range+Cutoff50",
+            "SPJF",
+            "Step"
+          ]
+        },
+        {
+          "mode": "together",
+          "releaseEveryMs": 0,
+          "releaseGroup": 5,
+          "policies": [
+            "Step",
+            "SPJF",
+            "Range+Cutoff50",
+            "Cutoff50+T",
+            "Boost-5000@6000",
+            "Interval+T",
+            "SPJF@6000",
+            "Boost-2400@6000",
+            "FIFO",
+            "SPJF+T",
+            "Range"
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 361008,
+      "runs": [
+        {
+          "mode": "together",
+          "releaseEveryMs": 0,
+          "releaseGroup": 5,
+          "policies": [
+            "FIFO",
+            "SPJF@6000",
+            "Range",
+            "Boost-5000@6000",
+            "SPJF+T",
+            "Range+Cutoff50",
+            "Boost-2400@6000",
+            "Step",
+            "Interval+T",
+            "SPJF",
+            "Cutoff50+T"
+          ]
+        },
+        {
+          "mode": "paced",
+          "releaseEveryMs": 600,
+          "releaseGroup": 5,
+          "policies": [
+            "Cutoff50+T",
+            "SPJF",
+            "Interval+T",
+            "Step",
+            "Boost-2400@6000",
+            "Range+Cutoff50",
+            "SPJF+T",
+            "Boost-5000@6000",
+            "Range",
+            "SPJF@6000",
+            "FIFO"
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 361007,
+      "runs": [
+        {
+          "mode": "paced",
+          "releaseEveryMs": 600,
+          "releaseGroup": 5,
+          "policies": [
+            "Boost-5000@6000",
+            "SPJF@6000",
+            "Range+Cutoff50",
+            "FIFO",
+            "Step",
+            "Range",
+            "SPJF",
+            "SPJF+T",
+            "Cutoff50+T",
+            "Boost-2400@6000",
+            "Interval+T"
+          ]
+        },
+        {
+          "mode": "together",
+          "releaseEveryMs": 0,
+          "releaseGroup": 5,
+          "policies": [
+            "Interval+T",
+            "Boost-2400@6000",
+            "Cutoff50+T",
+            "SPJF+T",
+            "SPJF",
+            "Range",
+            "Step",
+            "FIFO",
+            "Range+Cutoff50",
+            "SPJF@6000",
+            "Boost-5000@6000"
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 361006,
+      "runs": [
+        {
+          "mode": "together",
+          "releaseEveryMs": 0,
+          "releaseGroup": 5,
+          "policies": [
+            "Range+Cutoff50",
+            "Step",
+            "Boost-5000@6000",
+            "SPJF",
+            "SPJF@6000",
+            "Cutoff50+T",
+            "FIFO",
+            "Interval+T",
+            "Range",
+            "Boost-2400@6000",
+            "SPJF+T"
+          ]
+        },
+        {
+          "mode": "paced",
+          "releaseEveryMs": 600,
+          "releaseGroup": 5,
+          "policies": [
+            "SPJF+T",
+            "Boost-2400@6000",
+            "Range",
+            "Interval+T",
+            "FIFO",
+            "Cutoff50+T",
+            "SPJF@6000",
+            "SPJF",
+            "Boost-5000@6000",
+            "Step",
+            "Range+Cutoff50"
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 361005,
+      "runs": [
+        {
+          "mode": "paced",
+          "releaseEveryMs": 600,
+          "releaseGroup": 5,
+          "policies": [
+            "SPJF",
+            "Step",
+            "Cutoff50+T",
+            "Range+Cutoff50",
+            "Interval+T",
+            "Boost-5000@6000",
+            "Boost-2400@6000",
+            "SPJF@6000",
+            "SPJF+T",
+            "FIFO",
+            "Range"
+          ]
+        },
+        {
+          "mode": "together",
+          "releaseEveryMs": 0,
+          "releaseGroup": 5,
+          "policies": [
+            "Range",
+            "FIFO",
+            "SPJF+T",
+            "SPJF@6000",
+            "Boost-2400@6000",
+            "Boost-5000@6000",
+            "Interval+T",
+            "Range+Cutoff50",
+            "Cutoff50+T",
+            "Step",
+            "SPJF"
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 361004,
+      "runs": [
+        {
+          "mode": "together",
+          "releaseEveryMs": 0,
+          "releaseGroup": 5,
+          "policies": [
+            "Cutoff50+T",
+            "Interval+T",
+            "SPJF",
+            "Boost-2400@6000",
+            "Step",
+            "SPJF+T",
+            "Range+Cutoff50",
+            "Range",
+            "Boost-5000@6000",
+            "FIFO",
+            "SPJF@6000"
+          ]
+        },
+        {
+          "mode": "paced",
+          "releaseEveryMs": 600,
+          "releaseGroup": 5,
+          "policies": [
+            "SPJF@6000",
+            "FIFO",
+            "Boost-5000@6000",
+            "Range",
+            "Range+Cutoff50",
+            "SPJF+T",
+            "Step",
+            "Boost-2400@6000",
+            "SPJF",
+            "Interval+T",
+            "Cutoff50+T"
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 361003,
+      "runs": [
+        {
+          "mode": "paced",
+          "releaseEveryMs": 600,
+          "releaseGroup": 5,
+          "policies": [
+            "Boost-2400@6000",
+            "Interval+T",
+            "SPJF+T",
+            "Cutoff50+T",
+            "Range",
+            "SPJF",
+            "FIFO",
+            "Step",
+            "SPJF@6000",
+            "Range+Cutoff50",
+            "Boost-5000@6000"
+          ]
+        },
+        {
+          "mode": "together",
+          "releaseEveryMs": 0,
+          "releaseGroup": 5,
+          "policies": [
+            "Boost-5000@6000",
+            "Range+Cutoff50",
+            "SPJF@6000",
+            "Step",
+            "FIFO",
+            "SPJF",
+            "Range",
+            "Cutoff50+T",
+            "SPJF+T",
+            "Interval+T",
+            "Boost-2400@6000"
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 361002,
+      "runs": [
+        {
+          "mode": "together",
+          "releaseEveryMs": 0,
+          "releaseGroup": 5,
+          "policies": [
+            "SPJF+T",
+            "Range",
+            "Boost-2400@6000",
+            "FIFO",
+            "Interval+T",
+            "SPJF@6000",
+            "Cutoff50+T",
+            "Boost-5000@6000",
+            "SPJF",
+            "Range+Cutoff50",
+            "Step"
+          ]
+        },
+        {
+          "mode": "paced",
+          "releaseEveryMs": 600,
+          "releaseGroup": 5,
+          "policies": [
+            "Step",
+            "Range+Cutoff50",
+            "SPJF",
+            "Boost-5000@6000",
+            "Cutoff50+T",
+            "SPJF@6000",
+            "Interval+T",
+            "FIFO",
+            "Boost-2400@6000",
+            "Range",
+            "SPJF+T"
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 361001,
+      "runs": [
+        {
+          "mode": "paced",
+          "releaseEveryMs": 600,
+          "releaseGroup": 5,
+          "policies": [
+            "FIFO",
+            "Range",
+            "SPJF@6000",
+            "SPJF+T",
+            "Boost-5000@6000",
+            "Boost-2400@6000",
+            "Range+Cutoff50",
+            "Interval+T",
+            "Step",
+            "Cutoff50+T",
+            "SPJF"
+          ]
+        },
+        {
+          "mode": "together",
+          "releaseEveryMs": 0,
+          "releaseGroup": 5,
+          "policies": [
+            "SPJF",
+            "Cutoff50+T",
+            "Step",
+            "Interval+T",
+            "Range+Cutoff50",
+            "Boost-2400@6000",
+            "Boost-5000@6000",
+            "SPJF+T",
+            "SPJF@6000",
+            "Range",
+            "FIFO"
+          ]
+        }
+      ]
+    }
+  ],
+  "environment": {
+    "exe": "1300ed8d30116a9f12edd8646399754b89ac1163d0497f5e97292c449611007d",
+    "sheet": "bca0e3884d13d5ccb67a271b069ee4761906c6971c4afd07f9196fcd9cb28ad1",
+    "processor": "13th Gen Intel(R) Core(TM) i7-13700H",
+    "logicalProcessors": 20,
+    "ramGiB": 16,
+    "windows": "10.0.26300",
+    "node": "v20.18.1"
+  }
+}

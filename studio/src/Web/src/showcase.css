@@ -1,0 +1,93 @@
+.examplePanel{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;
+  gap:20px;padding:18px 22px;margin-bottom:20px;background:#f1f5ff;border-color:#cfdbf6
+}
+.exampleLabel{display:block;color:#3657bb;font-size:12px;font-weight:600;margin-bottom:4px}
+.examplePanel h2{font-size:18px;line-height:1.28;letter-spacing:-.4px}
+.examplePanel p{color:#51627e;font-size:13px;margin-top:5px;line-height:1.5}
+.exampleTiles{display:grid;grid-template-columns:repeat(3,30px);gap:3px}
+.exampleTiles .tile{border-radius:3px}
+.exampleLinks{display:flex;align-items:center;flex-wrap:wrap;gap:6px 21px;margin-top:8px}
+.exampleLinks a{display:inline-flex;align-items:center;gap:6px;color:#294fcf;font-size:13px;font-weight:600;line-height:1.45;min-height:24px}
+.exampleLinks a:hover{text-decoration:underline;text-underline-offset:3px}
+.exampleLinks svg{width:16px;height:16px;flex-shrink:0}
+.exampleReady{background:#f0f9f6;border-color:#cbe9df}
+.exampleReady>svg{width:30px;height:30px}
+.exampleReady>svg,.exampleReady .exampleLabel{color:#0d7959}
+.exampleActions{display:flex;flex-direction:column;align-items:stretch;gap:7px}
+.exampleActions .link{justify-content:center;min-height:26px}
+.sourceBatch{display:flex;gap:7px 22px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:-8px 0 20px}
+.sourceBatch a{color:var(--blue)}
+.pairSummary{display:grid;grid-template-columns:1fr 1fr .8fr 1.24fr;padding:16px;gap:16px;border:1px solid var(--line);border-radius:var(--radius-control);background:#f7f9fd}
+.pairSummary strong{display:block;margin-top:4px;font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.runSteps{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.runSteps span{display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border-radius:4px;font-size:12px;color:var(--muted);background:#f6f7fb}
+.runSteps .done{background:#e5f7f0;color:var(--green)}
+.runSteps .done svg{width:14px;height:14px}
+.runSteps .current{color:var(--blue);background:var(--pale)}
+.baseChoice{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px}
+.fileHead>span{white-space:normal;line-height:1.25}
+@media(min-width:901px){
+  .topIn:has(nav.hasDefense){grid-template-columns:auto 1fr auto;justify-content:space-between}
+  nav.hasDefense{justify-content:center;gap:clamp(12px,1.8vw,26px)}
+}
+@media(max-width:1130px){
+  nav .defenseFull{display:none}
+}
+@media(max-width:900px){
+  .examplePanel{grid-template-columns:auto 1fr;gap:12px 16px}
+  .examplePanel>button,.exampleActions{grid-column:2;justify-self:start}
+  .exampleActions{flex-direction:row;align-items:center;gap:15px;flex-wrap:wrap}
+  .pairSummary{grid-template-columns:1fr 1fr}
+}
+@media(max-width:620px){
+  .examplePanel{display:block;padding:16px;margin-bottom:14px}
+  .examplePanel h2{font-size:17px}
+  .examplePanel>button,.exampleActions{margin-top:13px;width:100%}
+  .exampleActions{flex-direction:column;align-items:stretch;gap:8px}
+  .exampleTiles,.exampleReady>svg{display:none}
+  .baseChoice{grid-template-columns:1fr;gap:5px}
+  .pairSummary{padding:12px;gap:10px}
+  .pairSummary strong{font-size:15px}
+  .sourceBatch{font-size:12px}
+}
+@media(max-width:490px){
+  nav.hasDefense a svg.lucide{display:none}
+  nav.hasDefense a{font-size:12px;padding:0}
+}
+@media(max-width:360px){
+  nav.hasDefense a{font-size:11px;gap:2px}
+  nav.hasDefense em{padding:2px 4px}
+  .pairSummary{grid-template-columns:1fr}
+}
+
+/* The six-entry local navigation uses two rows before the labels would collide.
+   The password-protected demo keeps its compact three-item navigation. */
+nav.hasQuick .defenseFull{display:inline}
+nav.hasQuick a{gap:5px;font-size:13px;padding:0;white-space:nowrap}
+nav.hasQuick a svg.lucide{width:16px;height:16px}
+@media(min-width:1101px){
+  .topIn:has(nav.hasQuick){grid-template-columns:auto minmax(0,1fr) auto;column-gap:14px}
+  nav.hasQuick{gap:clamp(12px,1.3vw,19px);justify-content:center}
+}
+@media(max-width:1250px){
+  nav.hasQuick a svg.lucide{display:none}
+}
+@media(max-width:1100px){
+  .topIn:has(nav.hasQuick){height:104px;grid-template-columns:1fr auto;grid-template-rows:58px 46px;gap:0}
+  nav.hasQuick{grid-row:2;grid-column:1/-1;gap:8px;justify-content:space-between}
+}
+@media(max-width:680px){
+  .topIn:has(nav.hasQuick){height:142px;grid-template-rows:58px 84px}
+  nav.hasQuick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,42px);gap:0 3px}
+  nav.hasQuick a{justify-content:center;text-align:center;white-space:normal;line-height:1.25;font-size:12px}
+  nav.hasQuick a.on:after{bottom:0;height:2px;left:8px;right:8px}
+  .exampleLinks{gap:4px 14px}
+  .exampleLinks a{min-height:31px}
+}
+@media(max-width:380px){
+  nav.hasQuick a{font-size:11px;gap:2px}
+  .topIn:has(nav.hasQuick) .brand{font-size:17px}
+  .topIn:has(nav.hasQuick) .brand img{width:29px;height:29px}
+  .topIn:has(nav.hasQuick) .server{padding-right:7px;font-size:11px;gap:5px}
+}

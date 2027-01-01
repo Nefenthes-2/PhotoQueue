@@ -1,0 +1,7 @@
+name = "photoqueue"
+version = "1.0.0"
+defaultTargets = ["PhotoQueue"]
+
+[[lean_lib]]
+name = "PhotoQueue"
+srcDir = "proofs"

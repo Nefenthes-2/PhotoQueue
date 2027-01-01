@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Приоритеты · Живой эксперимент · PhotoQueue</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="priority.css">
+<script defer src="priority.js"></script>
+</head>
+<body>
+<header><div class="wrap top">
+<a href="/" class="brand"><img src="mark.svg" alt="" width="31" height="31">PhotoQueue</a>
+<a href="/">Лаборатория</a>
+<nav aria-label="Готовые эксперименты" hidden id="reports"></nav>
+</div></header>
+<main class="wrap">
+<div class="intro">
+<div><div class="eyebrow">ПЛАНИРОВАНИЕ БЕЗ ПАУЗ</div><h1>Сравнение приоритетов на своём потоке</h1></div>
+<div class="badge">Локальный расчёт на C#</div>
+</div>
+<p class="introtext">Сравните 21 правило по времени готовности и ожиданию крупных снимков. Все методы получают одни и те же задания. История до каждого выбора состоит только из наблюдений, доступных к моменту старта.</p>
+<div class="layout">
+<aside>
+<form id="settings">
+<div class="row"><h2>Параметры</h2><button class="link" id="reset" type="button">Сбросить</button></div>
+<label>Пример<select id="sample">
+<option value="confirm">Ранг по интервалу · 10 000</option>
+<option value="long">Ошибка прогноза · 10 000</option>
+<option value="control">Соперник · 10 000</option>
+<option value="filter">Цена защиты · 10 000</option>
+<option value="short">Короткий поток · 1 000</option>
+<option value="four">Четыре исполнителя</option>
+<option value="noisy">Неточный прогноз</option>
+<option value="exact">Точный прогноз</option>
+<option value="gap">Шаг 51 мс</option>
+<option value="custom">Свои параметры</option>
+</select></label>
+<div class="two">
+<label>Снимков<input name="jobs" type="number" min="100" max="10000" required></label>
+<label>Повторов<input name="repetitions" type="number" min="1" max="30" required></label>
+<label>Исполнителей<input name="workers" type="number" min="1" max="8" required></label>
+<label>Группа приёма<input name="batchSize" type="number" min="1" max="100" required></label>
+<label>Нагрузка ρ<input name="load" type="number" min=".1" max="1.5" step=".01" required></label>
+<label>Ошибка σ<input name="sigma" type="number" min="0" max="1.5" step=".01" required></label>
+<label>Доля крупных<input name="largeShare" type="number" min="0" max="1" step=".01" required></label>
+<label>Шаг приёма, мс<input name="stepMs" type="number" min="0" max="1000" required></label>
+</div>
+<label>Начальное значение (seed)<input name="seed" type="number" min="0" max="2147483646" required></label>
+<details><summary>Окно и память</summary>
+<label>Ширина окна приёма, мс<input name="windowMs" type="number" min="0" max="1000" required></label>
+<label>Стартов в скользящем среднем<input name="block" type="number" min="1" max="1000" required></label>
+<label class="toggle"><input name="irregular" type="checkbox">Случайные периоды</label>
+<label class="toggle"><input name="adjacent" type="checkbox">Близкие размеры работ</label>
+<p>Ширина задаёт максимальную разницу приёма. Новых работ не ждём. Память содержит до 1 000 последних стартов, порог от 3 до 6 с.</p>
+</details>
+<button id="compute" type="submit">Рассчитать</button>
+<small role="status" id="status"></small>
+</form>
+</aside>
+<div id="right">
+<section>
+<div class="row"><h2>Сравнение двух правил</h2><button type="button" class="link" id="download" disabled>Скачать CSV</button></div>
+<div class="two choices">
+<label>Метод<select id="method"></select></label>
+<label>Соперник<select id="other"></select></label>
+</div>
+<small id="conditions"></small>
+<div class="stats" aria-live="polite">
+<div><span>Экономия на снимок</span><strong id="gain">—</strong><small id="times"></small></div>
+<div><span>Изменение P99 крупных</span><strong id="p99">—</strong><small id="p99abs"></small></div>
+<div><span>Запуски позже 6 с</span><strong id="late">—</strong><small id="lateOther"></small></div>
+</div>
+<p id="interpret" class="note">Здесь появятся показатели всего потока.</p>
+</section>
+<section>
+<h2>Защита старейшего</h2>
+<p id="risk"></p>
+<div id="inspect" hidden>
+<label>Решение в этом расчёте<select id="example"></select></label>
+<div class="timeline" id="timeline"></div>
+<p id="explain" class="note"></p>
+</div>
+<small id="riskHelp">Опозданием считаем только ожидание до начала обработки дольше 6 с. Снимок мог первый раз оказаться в голове очереди уже после этого срока.</small>
+</section>
+<section>
+<div class="row"><h2>Все методы</h2><small>Время в миллисекундах</small></div>
+<p>Нажмите на название, чтобы выбрать метод. Полоса показывает задержку относительно самого медленного правила на этих данных.</p>
+<div class="scroll"><table>
+<thead><tr><th>Правило</th><th>Задержка</th><th>P99 крупных</th><th>Партия</th><th>Позже 6 с</th></tr></thead>
+<tbody id="rows"></tbody>
+</table></div>
+</section>
+<details class="help"><summary>Формулы и ограничения</summary>
+<p>SPJF берёт кратчайший прогноз. SPJF+T после ожидания в 3 с переключается на старейшего. У Boost два числа показывают масштаб и порог защиты в миллисекундах. Соперник 1500/4000 выбран на коротких потоках, 5000/6000 на длинных. Interval проверяет, что верхняя граница прогноза кандидата меньше нижней у всех обгоняемых. Prefix ищет кратчайшего из всех, проходящих такую проверку.</p>
+<p>У Cutoff после 3 с, а у Peak после достижения подвижного порога формируется закрытая группа. Берём уже достигших порога в указанном окне приёма. Среди них выбираем кратчайший прогноз. При ожидании от 6 с включительно выбираем старейшего. До защиты применяется SPJF.</p>
+<p>Порог Peak равен максимуму скользящих средних ожиданий за последние 1 000 стартов, округлённому вниз до миллисекунды, за вычетом 3 с и с ограничением от 3 до 6 с. Первоначально он равен 3 с. По умолчанию в среднем 10 стартов, окно приёма 50 мс.</p>
+<p>Point, JobUpper, NextUpper, Wide и Hard дополняют Peak проверкой перед каждым обгоном. Старейший может уступить, если оценка до следующего назначения укладывается в остаток до 6 с. JobUpper берёт только верхнюю границу кандидата. NextUpper учитывает также остатки других исполнителей. Point использует точечные прогнозы. Wide удваивает логарифмический радиус. Hard знает общий предел 1 800 мс в модели.</p>
+<p>Boost + JobUpper и Boost + NextUpper проверяют обгон при том же ранге Boost 5000/6000. Ранг по интервалу использует масштаб 2 400 мс и дополнительный сдвиг до 8 000 мс. Сдвиг пропорционален доле логарифмического интервала ниже ориентира 250 мс. У варианта «Порог по прогнозу» сдвиг равен 8 000 мс, если прогноз не превышает 250 мс, и нулю иначе. Ранг + JobUpper добавляет проверку обгона к плавному сдвигу. Для этих пяти правил порог равен 6 с. Параметры «Окно и память» влияют на правила Cutoff и Peak, включая исходные фильтры над Peak.</p>
+<p>Целевой охват интервала 90%, 2 000 калибровочных ошибок. Для выбранных обгонов этот уровень не гарантирован. Для P99 считаем процентиль по крупным в каждом потоке, затем берём среднее по потокам с такими работами. Задержка включает обработку. Числа превышений суммируются. Здесь показан ваш расчёт. Парные интервалы по 300 и 1 000 потокам приведены в сохранённых отчётах.</p>
+</details>
+</div>
+</div>
+</main>
+<footer class="wrap">Синтетическая нагрузка · время готовности в модели · качество изображений не измеряется</footer>
+</body></html>

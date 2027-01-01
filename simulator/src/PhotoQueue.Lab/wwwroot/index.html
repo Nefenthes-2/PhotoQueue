@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>PhotoQueue · Лаборатория планирования</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="lab.css">
+  <script defer src="tradeoff.js"></script>
+  <script defer src="lab.js"></script>
+  <script defer src="replay.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="brand"><img src="mark.svg" alt="" width="34" height="34"><b>PhotoQueue</b></div>
+    <nav aria-label="Разделы">
+      <button data-tab="compare" aria-pressed="true">Сравнение</button>
+      <a class="priority" href="priority.html" target="_blank" rel="noopener">Приоритеты ↗</a>
+      <button data-tab="replay" aria-pressed="false">Очередь по шагам</button>
+      <button data-tab="archive" aria-pressed="false">Серии</button>
+      <button data-tab="help" aria-pressed="false">Методика</button>
+    </nav>
+    <div class="local"><i></i>Локальная модель</div>
+  </div>
+</header>
+
+<main>
+  <aside class="card" id="settings">
+    <button id="foldSettings" type="button" aria-controls="form" aria-expanded="false">
+      <strong>Параметры</strong><span id="preview"></span><b>Изменить</b>
+    </button>
+    <form id="form" class="compact" autocomplete="off">
+      <div class="row"><h2>Параметры</h2><button class="link" id="resetFields" type="button">Сбросить</button></div>
+      <label>Сценарий
+        <select id="example">
+          <option value="stream">Смешанный поток</option>
+          <option value="arrivals">Поступления с шагом 1 мс</option>
+          <option value="conflict">Кандидат заблокирован</option>
+          <option value="group">Защищённая группа</option>
+          <option value="ties">Второй порог и LPT</option>
+          <option value="counter">Семь заданий A–G</option>
+          <option value="pause">Пауза в обработке</option>
+          <option value="manual">Своя очередь</option>
+        </select>
+      </label>
+      <div id="scenarioHint" class="hint" hidden></div>
+      <div id="manualArea" hidden>
+        <label>Поступление, работа, прогноз · мс
+          <textarea id="manual" rows="5" spellcheck="false" aria-describedby="queueHint"></textarea>
+        </label>
+        <small id="queueHint">Три числа через пробел. Каждая строка задаёт одну фотографию.</small>
+      </div>
+      <div class="fields">
+        <label>Исполнители<input type="number" id="workers" min="1" max="16" required value="2"></label>
+        <label class="stream">Снимки<input type="number" id="jobs" min="1" max="1000" required value="200"></label>
+        <label class="stream">В группе<input type="number" id="batchSize" min="1" max="1000" required value="10"></label>
+        <label class="stream">Повторы<input type="number" id="repetitions" min="1" max="30" required value="1"></label>
+        <label class="stream">Нагрузка ρ<input type="number" id="load" min="0.1" max="2" step="0.01" value="0.85" required></label>
+        <label class="stream">Крупные, %<input type="number" id="largeShare" min="0" max="100" step="1" value="20" required></label>
+      </div>
+      <label class="noise"><span class="row">Ошибка прогноза σ<output id="sigmaLabel" for="sigma">0,45</output></span>
+        <input type="range" id="sigma" min="0" max="2" step="0.05" value="0.45">
+      </label>
+      <div class="fields noise">
+        <label>Покрытие, %<input type="number" id="coverage" min="50" max="100" value="90" required></label>
+        <label>Начальный seed<input type="number" id="seed" min="0" max="2147483617" required value="71001"></label>
+      </div>
+      <div class="rule"></div>
+      <label class="row toggle">Защита от ожидания<input type="checkbox" id="protect" checked></label>
+      <label id="ageBox" class="inline">Порог T, мс<input type="number" id="maxWaitMs" min="0" max="120000" value="3000" required></label>
+      <details id="flowOptions" class="stream">
+        <summary>Структура потока</summary>
+        <label class="inline">Шаг приёма в группе, мс<input type="number" id="batchStepMs" min="0" max="1000" step="1" value="0" aria-describedby="flowNote" required></label>
+        <label class="row toggle">Случайные поступления<input type="checkbox" id="irregularArrivals"></label>
+        <label class="row toggle">Без разрыва длительностей<input type="checkbox" id="adjacentSizes"></label>
+        <small id="flowNote"></small>
+      </details>
+      <details id="stageOptions">
+        <summary>Параметры пауз</summary>
+        <div class="fields">
+          <label>Квант, мс<input type="number" id="quantumMs" min="40" max="2000" value="220" required></label>
+          <label>Возврат, мс<input type="number" id="resumeCostMs" min="0" max="1000" value="5" required></label>
+        </div>
+        <small>Затраты добавляются только после ненулевой паузы.</small>
+      </details>
+      <details id="training" class="noise">
+        <summary>Калибровка и контроль</summary>
+        <label class="inline">Наблюдения<input type="number" id="calibrationCount" min="1" max="5000" value="2000" required></label>
+        <div class="fields">
+          <label>Потоки подбора<input type="number" id="matchStreams" min="0" max="8" value="0" required></label>
+          <label>Seed подбора<input type="number" id="matchFirstSeed" min="0" max="2147483639" value="30001" required></label>
+        </div>
+        <label id="acceptanceBox" class="row toggle">Подбор по доле разрешённых попыток<input type="checkbox" id="matchByAcceptance"></label>
+        <small>Укажите от 1 до 8 потоков для Matched и MatchedGain. Ноль отключает контроль. По умолчанию порог подбирается по частоте обгонов на снимок.</small>
+      </details>
+      <div id="error" role="alert" hidden></div>
+      <button id="calculate" class="primary" type="submit">Рассчитать</button>
+      <small id="status" role="status">Расчёт на этом компьютере</small>
+    </form>
+  </aside>
+
+  <div class="workspace">
+    <div class="row statusbar"><span id="summary"></span>
+      <div class="exports">
+        <button id="download" type="button" class="link">Таблица CSV ↓</button>
+        <button id="save" type="button" class="link">Параметры JSON ↓</button>
+        <label class="link file" tabindex="0">Загрузить JSON<input type="file" id="import" accept=".json,application/json" hidden></label>
+      </div>
+    </div>
+      <div id="changed" class="notice" hidden>Параметры изменены. Внизу показан предыдущий расчёт.</div>
+      <div id="busy" role="status" hidden>Выполняется расчёт…</div>
+    <section id="compare">
+      <div class="row heading">
+        <h1>Сравнение методов</h1>
+        <div class="switch" aria-label="Модель выполнения">
+          <button data-mode="normal" aria-pressed="true">Без прерываний</button>
+          <button data-mode="cohorts" id="groupMode" aria-pressed="false">Защита T</button>
+          <button data-mode="ties" id="tieMode" aria-pressed="false">2T и LPT</button>
+          <button data-mode="stages" aria-pressed="false">С паузами</button>
+        </div>
+      </div>
+      <div id="metrics" class="metrics"></div>
+      <article class="card results">
+        <div class="row subheading"><h2>Время до готовности</h2>
+          <label class="inline">Сравнить с <select id="baseline" aria-label="Базовый метод"></select></label>
+        </div>
+        <div class="table-wrap"><table id="methods"></table></div>
+        <div class="footnote" id="footnote"></div>
+        <button id="toTradeoff" class="link" aria-controls="tradeoff">Подобрать метод по P99 ↓</button>
+      </article>
+      <article class="card detail">
+        <div class="row"><h2 id="focusTitle"></h2><button id="inspect" class="link">Разобрать решение →</button></div>
+        <p id="methodText"></p><div id="difference"></div>
+        <p id="arrivalNote" hidden><a class="link" href="/series/arrivals" target="_blank" rel="noopener">Проверить все 300 потоков ↗</a> В лаборатории показаны первые 30. Кнопка «Разобрать решение» открывает первый обгон внутри защищённой группы.</p>
+      </article>
+      <article class="card detail" id="tradeoff">
+        <div class="row"><h2>Задержка при ограничении на P99</h2>
+          <label class="inline">Рост к базе
+            <select id="waitLimit" aria-label="Допустимый рост P99 к базе">
+              <option value="0">Без роста</option>
+              <option value="50">До 50 мс</option>
+              <option value="100">До 100 мс</option>
+              <option value="150">До 150 мс</option>
+              <option value="300">До 300 мс</option>
+              <option value="1000">До 1 с</option>
+              <option value="any">Без ограничения</option>
+              <option value="custom">Свой допуск</option>
+            </select>
+          </label>
+          <label id="extraWait" class="inline" hidden>Допуск, мс
+            <input id="customWait" type="number" value="25" step="any" min="0" max="1000000" required>
+          </label>
+        </div>
+        <p id="waitMessage" role="status" hidden></p>
+        <div id="tradeoffBody">
+          <div class="row wait-summary">
+            <div aria-live="polite"><strong id="waitTitle"></strong><div id="waitNumbers"></div></div>
+            <button type="button" class="link" id="useBest"></button>
+          </div>
+          <p id="waitOutcome"></p>
+          <div id="waitPlot"></div>
+          <div class="wait-key"><span>Минимум при заданном P99</span><span>В пределах</span><span>Выше предела</span><span>Выбран в таблице</span></div>
+          <p>Одна точка — одна комбинация показателей. Чем ниже и левее, тем лучше. Ступени показывают наименьшую среднюю задержку для каждого допустимого P99.</p>
+          <small id="waitNote"></small>
+          <p id="validationLink" hidden><a class="link" href="/series/validation" target="_blank" rel="noopener">Проверка на 300 новых потоках ↗</a> Для допусков 0 и 50 мс и выбора без ограничения.</p>
+        </div>
+      </article>
+      <article class="card detail" id="stress"><h2>Решения и ошибки при обгоне</h2>
+        <div class="row"><small id="basisTitle"></small>
+        <select id="basis" aria-label="Способ подсчёта обгонов"><option value="assigned">По назначению</option><option value="start">По времени старта</option><option value="attempt">Обгоны среди попыток</option><option value="commonAttempt">Общая очередь · разрешено</option><option value="common">Общая очередь · ошибки</option><option value="commonPairs">Общая очередь · пары</option></select></div>
+        <div id="risk"></div>
+        <small id="riskInfo"></small>
+      </article>
+    </section>
+
+    <section id="replay" hidden>
+      <div class="row heading"><h1>Очередь по шагам</h1>
+        <select id="policy" aria-label="Метод для разбора"></select>
+      </div>
+      <article class="card playback">
+        <div class="row subheading"><h2 id="stepTitle">Шаг решения</h2><small id="timeLabel"></small></div>
+        <div class="row transport">
+          <button id="prev" aria-label="Предыдущий шаг">←</button>
+          <input type="range" id="step" min="1" max="1" value="1" aria-label="Номер шага">
+          <button id="next" aria-label="Следующий шаг">→</button>
+          <select id="event" aria-label="Тип решения для поиска"></select>
+          <button id="jump" class="secondary">Найти</button>
+        </div>
+        <div id="timeline"></div>
+        <div class="row legend"><span><i class="swatch short"></i>Малое</span>
+          <span><i class="swatch long"></i>Крупное</span>
+          <span><i class="swatch chosen"></i>Текущий шаг</span>
+          <label class="check"><input type="checkbox" id="full">Вся партия</label>
+        </div>
+        <div id="reason" aria-live="polite"></div>
+      </article>
+      <article class="card queue">
+        <div class="row subheading"><h2 id="queueTitle"></h2>
+          <label class="check"><input type="checkbox" id="reveal">Показать факт</label></div>
+        <p id="queueExplain"></p>
+        <div class="table-wrap"><table id="tasks"></table></div>
+        <p id="queueNote"></p>
+      </article>
+    </section>
+
+    <section id="archive" hidden>
+      <div class="row heading"><h1>Готовые эксперименты</h1>
+        <select id="category" aria-label="Группа экспериментов">
+          <option value="key">Основные результаты</option>
+          <option value="interval">Интервальный метод</option>
+          <option value="cohorts">Защищённые группы</option>
+          <option value="robust">Устойчивость к нагрузке</option>
+          <option value="stages">Контрольные точки</option>
+          <option value="score">Оценка остатка</option>
+          <option value="window">Момент выбора</option>
+          <option value="check">Проверки и замеры</option>
+          <option value="all">Все серии</option>
+        </select>
+      </div>
+      <article class="card guide">
+        <div class="row"><h2>Повторить один сценарий</h2><button class="secondary" id="repeatStudy">Рассчитать 30 повторов →</button></div>
+        <p>Два исполнителя, равномерные поступления, нагрузка 0,85, доля крупных снимков 20%, σ = 0,45. В каждом потоке 1 000 фотографий. Сравните с ячейкой основной серии при тех же настройках.</p>
+      </article>
+      <div id="archives" class="archive-grid"></div>
+      <p class="footnote">Отчёты открываются в отдельной вкладке и содержат сохранённые результаты. Изменения в форме влияют только на интерактивный расчёт. Все потоки синтетические.</p>
+    </section>
+
+    <section id="help" class="card guide" hidden>
+      <h1>Как читать эксперимент</h1>
+      <p>Одна фотография соответствует одному заданию. Модель измеряет миллисекунды от поступления до готовности последней версии. Каждому методу передаётся один и тот же поток. Настоящие фотографии не загружаются.</p>
+      <h2>Как выбрать метод</h2>
+      <p><button id="showTradeoff" class="link">Сравнить при разных P99 →</button> На 30 потоках проверьте, как меняется лидер, если разрешить рост ожидания крупных снимков на 50 мс или убрать ограничение. Два исполнителя, группы по 10, ρ = 0,97, σ = 0,45.</p>
+      <p id="validationHelp" hidden><a class="link" href="/series/validation" target="_blank" rel="noopener">Результаты проверки на 300 новых потоках ↗</a> Выбор при нулевом допуске, при 50 мс и без ограничения проверяется отдельно от подбора.</p>
+      <h2>Примеры для проверки</h2>
+      <p id="boundHelp" hidden><a class="link" href="/series/bounds" target="_blank" rel="noopener">Парный критерий по шагам ↗</a> Посмотрите, когда второй снимок группы может пойти первым, и сравните группу с FIFO из той же начальной точки.</p>
+      <p><button id="showCohort" class="link">Защищённая группа →</button> На шаге 2 порога достигли №2 и №3. На шаге 3 новые защищённые работы ждут, пока исполнитель получит последнее задание текущей группы.</p>
+      <p><button id="showTies" class="link">Второй порог и LPT →</button> На шагах 3 и 4 сравните SameTime, Cutoff и CutoffLPT. Увидите возврат к FIFO при ожидании 2T и назначение по наибольшему прогнозу.</p>
+      <p id="orderHelp" hidden><a class="link" href="/series/ordering" target="_blank" rel="noopener">Проверка 2T и LPT на новых потоках ↗</a> Два вида поступлений, по 300 повторов в фиксированном режиме и 18 сценариев на сетке.</p>
+      <p><button id="showArrivals" class="link">Рассчитать при шаге 1 мс →</button> Сравните Cutoff50 и SPJF с порогом T на первых 30 потоках серии. Измените шаг приёма в разделе «Структура потока». При шаге 51 мс обгоны в окне прекращаются.</p>
+      <p id="arrivalHelp" hidden><a class="link" href="/series/arrivals" target="_blank" rel="noopener">Разница в 1 мс ↗</a> Расширьте окно приёма на одном назначении и сравните 11 методов на 300 потоках в десяти режимах.</p>
+      <p id="rivalsHelp" hidden><a class="link" href="/series/rivals" target="_blank" rel="noopener">У кого выигрывает Peak50 ↗</a> Сравните с настроенным Boost на новых потоках. Проверьте выигрыш, P99 и эффект окна при разных нагрузках.</p>
+      <p id="ceilingHelp" hidden><a class="link" href="/series/ceiling" target="_blank" rel="noopener">Порог в шесть секунд ↗</a> Сравните 1 000 и 10 000 снимков. Посмотрите, когда память об ожидании меняет выбор.</p>
+      <p id="guardHelp" hidden><a class="link" href="/series/guard" target="_blank" rel="noopener">Успеет ли старейший ↗</a> Проверьте, как интервал влияет на обгон и что происходит при ошибке оценки.</p>
+      <p><button id="showConflict" class="link">Кандидат заблокирован →</button> Сравните первый шаг Interval и Prefix. Самый короткий прогноз не проходит проверку, но перед ним есть ещё одно короткое задание.</p>
+      <p><button id="showCounter" class="link">Семь заданий A–G →</button> В момент 0 заняты два исполнителя. Поздний старт A меняет готовность второй группы в момент 10 с. При точных прогнозах средняя задержка для FIFO равна 3 с, а для SPJF — 22/7 с.</p>
+      <h2>Параметры</h2>
+      <p>При ρ = 0,85 средний объём поступающей работы равен 85% номинальной мощности. По умолчанию группы поступают равномерно. Период группы зависит от числа исполнителей и ожидаемой длительности. Малые задания занимают 80–220 мс, крупные 800–1 800 мс.</p>
+      <p>В «Структуре потока» можно заменить постоянный интервал между группами на экспоненциально распределённый с тем же средним. Другая настройка меняет диапазоны на 80–400 и 401–1 479 мс. При доле крупных 20% обе смеси дают в среднем 380 мс работы. Наибольшая длительность малого задания во второй смеси превышает квант 220 мс.</p>
+      <p>σ задаёт стандартное отклонение логарифма отношения прогноза к факту. При σ = 0 оценка в генераторе точная. Покрытие задаёт квантиль на отдельной калибровке, по умолчанию из 2 000 наблюдений. Оно не гарантирует такую же долю верных решений. В ручной очереди введённые прогнозы остаются неизменными, σ меняет только калибровку.</p>
+      <p>Суффикс +T означает, что снимок, ожидающий не менее T, имеет приоритет перед работами, которые ещё не достигли порога. Обычно первым идёт старейшее задание. Во вкладке «Защита T» можно сравнить три других порядка внутри защищённой группы. Группа закрывается до назначения всех участников. Время ожидания может превысить T. При паузах защита учитывает всё ожидание и даёт возможность завершить работу.</p>
+      <h2>Без прерываний</h2><div id="ordinaryHelp"></div>
+      <h2>Когда можно приостановить обработку</h2><div id="stageHelp"></div>
+      <p>В Posterior и Index форма распределения ошибок берётся из модели, а разброс оценивается по калибровке. В основе Index лежит дискретный вариант ранга Гиттинса. Оптимальность при нескольких исполнителях и ненулевых затратах на возобновление не предполагается. В ручной очереди калибровка использует синтетическую смесь с 20% крупных заданий.</p>
+      <p>Смена исполнителя в тот же момент не влечёт затрат. Если работа возобновлена позже, исполнитель тратит указанное время на восстановление. Стоимость самой контрольной точки в модели равна нулю. Возможность деления обработки на этапы нужно проверять отдельно.</p>
+      <h2>Повторы и экспорт</h2>
+      <p>Для каждого повтора начальный seed увеличивается на единицу. Сравнение использует среднее по потокам, P99 — среднее их 99-х процентилей ожидания крупных заданий. Обгоны суммируются по всем повторам. Если хоть одна обойдённая работа короче выбранной, обгон считается ошибочным. При подсчёте по времени старта одновременно запущенные задания исключаются. Разбор решения показывает первый поток. Прочерк означает отсутствие наблюдений.</p>
+      <p>В разделе «Решения и ошибки при обгоне» можно проверить разные правила на одной и той же очереди FIFO. Вперёд движется только FIFO. Каждый обгон k работ даёт одно решение и k пар. Если выбранный снимок дольше двух из пяти предшественников, получаем одно ошибочное решение из одного и две инверсии из пяти пар. Оба показателя видны в разбивке по k.</p>
+      <p>CSV сохраняет показатели каждого повтора. Для смешанного потока JSON можно передать консольному симулятору или вернуть в лабораторию. В консоли сравниваются оба режима защиты. Ручные примеры открываются только в лаборатории.</p>
+    </section>
+  </div>
+</main>
+<footer>PhotoQueue · исследовательская модель очереди товарных фотографий</footer>
+</body>
+</html>

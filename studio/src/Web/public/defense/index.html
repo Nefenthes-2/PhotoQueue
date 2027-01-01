@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Контрольная серия · PhotoQueue</title>
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="control.css">
+<script src="engine.js" defer></script><script src="control.js" defer></script>
+</head><body id="top">
+<header><div class="wrap bar">
+<a class="brand" href="/"><img src="/mark.svg" width="32" height="32" alt="">PhotoQueue</a>
+<span class="divider"></span><span class="product">Контрольная серия</span>
+<nav aria-label="Результаты"><a class="focusDemo" href="short.html">Короткий показ</a><a href="#example">Разбор выбора</a><a id="priceTab" href="#cost" hidden>Цена выбора</a><a id="filetab" href="#photos" hidden>Замеры на файлах</a><a href="/">В фотостудию <span aria-hidden="true">↗</span></a></nav>
+</div></header>
+<main class="wrap" aria-busy="true">
+<section class="line intro">
+<div><div class="over">Дискретно-событийная модель</div>
+<h1>Сколько ждать готовый снимок</h1>
+<p id="setup">Загружаем протокол исследования…</p></div>
+<div class="commands"><label>Режим эксперимента<select id="mode" disabled>
+<option value="main">Основной опыт</option>
+<option value="exact">Точный прогноз</option>
+<option value="four">Четыре обработчика</option>
+<option value="noisy">Высокая ошибка</option>
+<option value="adjacent">Близкие длительности</option>
+<option value="bursts">Случайные поступления</option>
+<option value="moderate">Нагрузка 85 %</option>
+</select></label><button id="run" class="primary" type="button" disabled>Повторить расчёт</button></div>
+</section>
+<div class="line source"><div><span class="dot" id="dot"></span><span id="status" role="status">Читаем архив</span>
+<progress id="progress" value="0" max="1" hidden></progress></div>
+<a id="export" hidden>Скачать CSV</a></div>
+<div id="main" hidden>
+<div class="top">
+<section class="panel board">
+<h2 id="winner">Средняя задержка</h2>
+<p class="note">От приёма до готовности всех версий. Чем меньше, тем лучше.</p>
+<div class="heading" aria-hidden="true"><span>Метод</span><span>Среднее, мс</span><span title="Среднее время метода минус время Range">К Range, мс</span></div>
+<div id="ranking" aria-label="Ранжирование методов по среднему времени"></div>
+<div class="footnote" id="runner"></div>
+</section>
+<section class="panel duel">
+<div class="line"><h2>Range и</h2><select aria-label="С чем сравнить Range" id="ref"></select></div>
+<p class="giant" id="amount"></p>
+<p class="verdict" id="verdict"></p>
+<div id="ci" class="note"></div>
+<div class="split"></div>
+<div id="wins"></div>
+<div id="scale" class="scale" aria-hidden="true"></div>
+<div class="line legend"><span id="faster"></span><span id="ties"></span><span id="slower"></span></div>
+<div class="risk" id="risk"></div>
+</section>
+</div>
+<section id="cost" class="panel" hidden></section>
+<section class="panel example" id="example">
+<div class="line"><div><div class="over" id="step"></div><h2 id="change">Когда очередь меняет порядок</h2></div>
+<button id="reveal" type="button">Показать факт</button></div>
+<div id="pair"></div><div id="bands" hidden></div><p id="reason"></p>
+<details><summary>Как Range выбирает снимок</summary>
+<p>Если старейший снимок ждёт от 6 с, запускается он. Иначе выигрывает наименьший ранг. При равенстве сохраняется порядок приёма. Задания, уже занявшие обработчиков, не прерываются.</p>
+<p class="formula">R = a + 2 400 ln(1 − exp(−p̂ / 2 400)) − 8 000 s</p>
+<p>Здесь a — момент приёма, p̂ — прогноз длительности, оба в мс. Доля s показывает, какая часть интервала на логарифмической шкале лежит в пределах 250 мс. При точном прогнозе s равна 1 для p̂ ≤ 250 мс и 0 для остальных снимков. Без дополнительных предположений у этой доли нет вероятностной интерпретации. Step всегда вычитает ровно 8 000 мс при p̂ ≤ 250 мс и 0 в остальных случаях.</p>
+<p>При одном времени поступления и общем относительном радиусе Range и выбор по наименьшему прогнозу упорядочивают задания одинаково до включения защиты. Время приёма позволяет различить правила на потоке.</p>
+</details>
+</section>
+<details class="panel method"><summary>Условия сравнения и проверка расчёта</summary>
+<div id="conditions"></div>
+<p>Для каждого потока все восемь правил получают один набор времён приёма, прогнозов и длительностей. Планировщик узнаёт фактическую длительность только по завершении обработки. Модель воспроизводит заданные длительности. Работа кодеков и реальное время вычисления ранга отдельно не добавляются.</p>
+<p>Основной соперник Boost 5000 выбран по отдельной выборке. У него, Boost 2400, Step, SPJF 6 с и Range приоритет старейшего включается через 6 с, у SPJF+T и Interval+T через 3 с. FIFO сохраняет порядок приёма. Сравнение со Step показывает эффект плавной добавки вместо жёсткого порога.</p>
+<p>Для каждого потока берётся 99-й процентиль ожидания старта крупных снимков, затем усредняется парная разность с SPJF+T. Верхняя граница 95%-го интервала этой разности должна быть не выше +50 мс. Условие относится к среднему по потокам. Порога на время любого отдельного снимка здесь нет.</p>
+<p id="launchInfo">Кнопка «Повторить расчёт» запускает генератор и планировщик студии на C#. Новая серия сохраняется в истории экспериментов. Для каждой строки проверяются сумма задержек, P99 ожидания крупных, время партии, число крупных и максимум ожидания. Интервалы взяты из парного бутстрэпа по потокам в исходном протоколе. При расхождении свежие результаты не подменяют архивные.</p>
+<a id="jsonDownload" href="control.json" download>Исходные значения контроля и контрольные суммы</a>
+</details>
+<section id="photos" hidden></section>
+<a class="backUp" href="#top">К сравнению методов ↑</a>
+</div>
+<noscript>Для сравнения методов включите JavaScript в браузере.</noscript>
+</main><footer class="wrap">Михаил Кривошапко · PhotoQueue · 2027</footer>
+</body></html>

@@ -1,0 +1,26 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.avif binary
+*.webp binary
+*.woff2 binary
+*.ico binary
+*.csv -text whitespace=cr-at-eol
+*.sha256 -text
+experiments/replay/*.json -text whitespace=cr-at-eol
+studio/study/** -text whitespace=cr-at-eol
+studio/licenses/** -text -whitespace
+studio/docs/demo/** -text whitespace=cr-at-eol
+studio/src/Web/public/defense/*.json -text whitespace=cr-at-eol
+experiments/studio/repeat/** -text whitespace=cr-at-eol
+*.svg text
+*.csv linguist-generated=true
+studio/study/results/** linguist-generated=true
+studio/study/series/** linguist-generated=true
+studio/study/reverse/** linguist-generated=true
+studio/src/Web/public/defense/*.json linguist-generated=true
+studio/licenses/** linguist-vendored=true
+proofs/Index.md linguist-generated=true

@@ -1,0 +1,15 @@
+{
+  "trainSeed": 311001,
+  "trainCount": 100,
+  "longSeed": 341001,
+  "shortSeed": 351001,
+  "repetitions": 300,
+  "cutoffs": [250, 380, 550],
+  "shifts": [2000, 4000, 6000, 8000],
+  "scales": [0, 1200, 2400],
+  "control": "Boost-5000@6000",
+  "shortControl": "Boost-1500@4000",
+  "primary": "BoostJob",
+  "deadlineMs": 6000,
+  "toleranceMs": 50
+}

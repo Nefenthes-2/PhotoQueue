@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="412" viewBox="0 0 960 412" role="img" aria-labelledby="title caption">
+<title id="title">When does Range pull ahead of Boost 5000?</title><desc id="caption">Boost 5000 minus Range, ms per image. Vertical bars show paired 95% intervals.</desc>
+<rect width="960" height="412" fill="#f9fbfc" rx="16"/>
+<g font-family="Segoe UI, Arial, DejaVu Sans, sans-serif">
+<text x="32.00" y="43.00" font-size="26" fill="#162c40" font-weight="700" text-anchor="start">When does Range pull ahead of Boost 5000?</text>
+<text x="32.00" y="73.00" font-size="18" fill="#475f71" font-weight="400" text-anchor="start">Boost 5000 minus Range, ms per image. Vertical bars show paired 95% intervals.</text>
+<path d="M57.00 331.00 L926.00 331.00" stroke="#475f71" stroke-width="1.5"/>
+<text x="44.00" y="337.00" font-size="16" fill="#475f71" font-weight="400" text-anchor="end">0</text>
+<path d="M57.00 293.50 L926.00 293.50" stroke="#d7e1e6" stroke-width="1"/>
+<text x="44.00" y="299.50" font-size="16" fill="#475f71" font-weight="400" text-anchor="end">5</text>
+<path d="M57.00 256.00 L926.00 256.00" stroke="#d7e1e6" stroke-width="1"/>
+<text x="44.00" y="262.00" font-size="16" fill="#475f71" font-weight="400" text-anchor="end">10</text>
+<path d="M57.00 218.50 L926.00 218.50" stroke="#d7e1e6" stroke-width="1"/>
+<text x="44.00" y="224.50" font-size="16" fill="#475f71" font-weight="400" text-anchor="end">15</text>
+<path d="M57.00 181.00 L926.00 181.00" stroke="#d7e1e6" stroke-width="1"/>
+<text x="44.00" y="187.00" font-size="16" fill="#475f71" font-weight="400" text-anchor="end">20</text>
+<path d="M57.00 143.50 L926.00 143.50" stroke="#d7e1e6" stroke-width="1"/>
+<text x="44.00" y="149.50" font-size="16" fill="#475f71" font-weight="400" text-anchor="end">25</text>
+<path d="M57.00 106.00 L926.00 106.00" stroke="#d7e1e6" stroke-width="1"/>
+<text x="44.00" y="112.00" font-size="16" fill="#475f71" font-weight="400" text-anchor="end">30</text>
+<path d="M89.00 331.13 L89.00 330.98" stroke="#475f71" stroke-width="2.5"/>
+<path d="M83.00 331.13 L95.00 331.13" stroke="#475f71" stroke-width="2"/>
+<path d="M83.00 330.98 L95.00 330.98" stroke="#475f71" stroke-width="2"/>
+<circle cx="89" cy="331.05" r="6.5" stroke="white" stroke-width="2" fill="#475f71"/>
+<text x="89.00" y="317.98" font-size="18" fill="#475f71" font-weight="700" text-anchor="middle">≈0</text>
+<text x="89.00" y="369.00" font-size="17" fill="#162c40" font-weight="500" text-anchor="middle">10</text>
+<path d="M89.00 331.05 L178.00 331.98" stroke="#6d9d9a" stroke-width="3"/>
+<path d="M178.00 333.27 L178.00 330.77" stroke="#475f71" stroke-width="2.5"/>
+<path d="M172.00 333.27 L184.00 333.27" stroke="#475f71" stroke-width="2"/>
+<path d="M172.00 330.77 L184.00 330.77" stroke="#475f71" stroke-width="2"/>
+<circle cx="178" cy="331.98" r="6.5" stroke="white" stroke-width="2" fill="#475f71"/>
+<text x="178.00" y="317.77" font-size="18" fill="#475f71" font-weight="700" text-anchor="middle">-0.1</text>
+<text x="178.00" y="369.00" font-size="17" fill="#162c40" font-weight="500" text-anchor="middle">20</text>
+<path d="M178.00 331.98 L267.00 326.67" stroke="#6d9d9a" stroke-width="3"/>
+<path d="M267.00 340.55 L267.00 312.50" stroke="#475f71" stroke-width="2.5"/>
+<path d="M261.00 340.55 L273.00 340.55" stroke="#475f71" stroke-width="2"/>
+<path d="M261.00 312.50 L273.00 312.50" stroke="#475f71" stroke-width="2"/>
+<circle cx="267" cy="326.67" r="6.5" stroke="white" stroke-width="2" fill="#475f71"/>
+<text x="267.00" y="299.50" font-size="18" fill="#475f71" font-weight="700" text-anchor="middle">0.6</text>
+<text x="267.00" y="369.00" font-size="17" fill="#162c40" font-weight="500" text-anchor="middle">50</text>
+<path d="M267.00 326.67 L356.00 282.58" stroke="#6d9d9a" stroke-width="3"/>
+<path d="M356.00 302.85 L356.00 261.27" stroke="#006e65" stroke-width="2.5"/>
+<path d="M350.00 302.85 L362.00 302.85" stroke="#006e65" stroke-width="2"/>
+<path d="M350.00 261.27 L362.00 261.27" stroke="#006e65" stroke-width="2"/>
+<circle cx="356" cy="282.58" r="6.5" stroke="white" stroke-width="2" fill="#006e65"/>
+<text x="356.00" y="248.27" font-size="18" fill="#006e65" font-weight="700" text-anchor="middle">6.5</text>
+<text x="356.00" y="369.00" font-size="17" fill="#162c40" font-weight="500" text-anchor="middle">100</text>
+<path d="M356.00 282.58 L445.00 215.87" stroke="#6d9d9a" stroke-width="3"/>
+<path d="M445.00 236.46 L445.00 194.80" stroke="#006e65" stroke-width="2.5"/>
+<path d="M439.00 236.46 L451.00 236.46" stroke="#006e65" stroke-width="2"/>
+<path d="M439.00 194.80 L451.00 194.80" stroke="#006e65" stroke-width="2"/>
+<circle cx="445" cy="215.87" r="6.5" stroke="white" stroke-width="2" fill="#006e65"/>
+<text x="445.00" y="181.80" font-size="18" fill="#006e65" font-weight="700" text-anchor="middle">15.4</text>
+<text x="445.00" y="369.00" font-size="17" fill="#162c40" font-weight="500" text-anchor="middle">200</text>
+<path d="M445.00 215.87 L534.00 144.90" stroke="#6d9d9a" stroke-width="3"/>
+<path d="M534.00 161.82 L534.00 127.81" stroke="#006e65" stroke-width="2.5"/>
+<path d="M528.00 161.82 L540.00 161.82" stroke="#006e65" stroke-width="2"/>
+<path d="M528.00 127.81 L540.00 127.81" stroke="#006e65" stroke-width="2"/>
+<circle cx="534" cy="144.90" r="6.5" stroke="white" stroke-width="2" fill="#006e65"/>
+<text x="534.00" y="114.81" font-size="18" fill="#006e65" font-weight="700" text-anchor="middle">24.8</text>
+<text x="534.00" y="369.00" font-size="17" fill="#162c40" font-weight="500" text-anchor="middle">500</text>
+<path d="M534.00 144.90 L623.00 132.53" stroke="#6d9d9a" stroke-width="3"/>
+<path d="M623.00 146.66 L623.00 118.19" stroke="#006e65" stroke-width="2.5"/>
+<path d="M617.00 146.66 L629.00 146.66" stroke="#006e65" stroke-width="2"/>
+<path d="M617.00 118.19 L629.00 118.19" stroke="#006e65" stroke-width="2"/>
+<circle cx="623" cy="132.53" r="6.5" stroke="white" stroke-width="2" fill="#006e65"/>
+<text x="623.00" y="105.19" font-size="18" fill="#006e65" font-weight="700" text-anchor="middle">26.5</text>
+<text x="623.00" y="369.00" font-size="17" fill="#162c40" font-weight="500" text-anchor="middle">1000</text>
+<path d="M623.00 132.53 L712.00 131.25" stroke="#6d9d9a" stroke-width="3"/>
+<path d="M712.00 144.61 L712.00 118.15" stroke="#006e65" stroke-width="2.5"/>
+<path d="M706.00 144.61 L718.00 144.61" stroke="#006e65" stroke-width="2"/>
+<path d="M706.00 118.15 L718.00 118.15" stroke="#006e65" stroke-width="2"/>
+<circle cx="712" cy="131.25" r="6.5" stroke="white" stroke-width="2" fill="#006e65"/>
+<text x="712.00" y="105.15" font-size="18" fill="#006e65" font-weight="700" text-anchor="middle">26.6</text>
+<text x="712.00" y="369.00" font-size="17" fill="#162c40" font-weight="500" text-anchor="middle">2000</text>
+<path d="M712.00 131.25 L801.00 134.08" stroke="#6d9d9a" stroke-width="3"/>
+<path d="M801.00 146.23 L801.00 122.75" stroke="#006e65" stroke-width="2.5"/>
+<path d="M795.00 146.23 L807.00 146.23" stroke="#006e65" stroke-width="2"/>
+<path d="M795.00 122.75 L807.00 122.75" stroke="#006e65" stroke-width="2"/>
+<circle cx="801" cy="134.08" r="6.5" stroke="white" stroke-width="2" fill="#006e65"/>
+<text x="801.00" y="109.75" font-size="18" fill="#006e65" font-weight="700" text-anchor="middle">26.3</text>
+<text x="801.00" y="369.00" font-size="17" fill="#162c40" font-weight="500" text-anchor="middle">5000</text>
+<path d="M801.00 134.08 L890.00 137.76" stroke="#6d9d9a" stroke-width="3"/>
+<path d="M890.00 146.52 L890.00 129.57" stroke="#006e65" stroke-width="2.5"/>
+<path d="M884.00 146.52 L896.00 146.52" stroke="#006e65" stroke-width="2"/>
+<path d="M884.00 129.57 L896.00 129.57" stroke="#006e65" stroke-width="2"/>
+<circle cx="890" cy="137.76" r="6.5" stroke="white" stroke-width="2" fill="#006e65"/>
+<text x="890.00" y="116.57" font-size="18" fill="#006e65" font-weight="700" text-anchor="middle">25.8</text>
+<text x="890.00" y="369.00" font-size="17" fill="#162c40" font-weight="500" text-anchor="middle">10000</text>
+<text x="480.00" y="397.00" font-size="16" fill="#475f71" font-weight="400" text-anchor="middle">Jobs taken from the start of each of the same 1,000 streams</text>
+</g>
+</svg>

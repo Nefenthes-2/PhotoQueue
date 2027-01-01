@@ -1,0 +1,20 @@
+{
+  "jobs": 80,
+  "repetitions": 2,
+  "firstSeed": 120601,
+  "workers": [2],
+  "batchSizes": [1, 10],
+  "loads": [0.85],
+  "sigmas": [0, 0.45, 0.9],
+  "coverage": 0.9,
+  "calibrationCount": 100,
+  "maxWaitMs": 3000,
+  "writeTrace": true,
+  "compareMethods": true,
+  "includeMinGain": true,
+  "largeShare": 0.2,
+  "matchStreams": 2,
+  "matchFirstSeed": 30001,
+  "matchByAcceptance": true,
+  "probeFifo": true
+}
